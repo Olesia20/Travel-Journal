@@ -1,0 +1,23 @@
+.page-sheet {
+  position: absolute;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 1s ease;
+}
+.page-sheet.is-flipped {
+  transform: rotateY(-180deg);
+}
+.page-front,
+.page-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.page-back {
+  transform: rotateY(180deg);
+}
+.page-front,
+.page-back {
+  background: #fbfbfa;
+}

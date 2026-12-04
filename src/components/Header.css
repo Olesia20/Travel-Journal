@@ -1,0 +1,77 @@
+.header {
+  width: 100%;
+  padding: 28px 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #d8d6d0;
+}
+.header-logo {
+  font-family: "Play", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+.header-nav {
+  display: flex;
+  gap: 35px;
+}
+.header-nav a {
+  font-family: "Noto Sans Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-size: 11px;
+  text-decoration: none;
+  color: inherit;
+  letter-spacing: 1px;
+}
+.header-settings {
+  display: flex;
+  gap: 15px;
+}
+.header-settings button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: "Noto Sans Mono", monospace;
+  font-size: 12px;
+}
+.language-switch {
+  display: flex;
+  align-items: center;
+  background: #222;
+  border-radius: 30px;
+  padding: 3px;
+  gap: 2px;
+}
+.language-switch button {
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-family: "Noto Sans Mono", monospace;
+  font-size: 10px;
+  padding: 7px 11px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+.language-switch button.active {
+  background: #f4f3ef;
+  color: #222;
+}
+.theme-button {
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+}
+.language-switch {
+  position: relative;
+  z-index: 10;
+}
+.language-switch button {
+  position: relative;
+  z-index: 11;
+  pointer-events: auto;
+}

@@ -1,0 +1,13 @@
+* {
+  box-sizing: border-box;
+}
+body{
+  margin: 0;
+  background: #f4f3ef;
+}
+.travel-journal h1 {
+  font-family: "Play", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 2.5px;
+}

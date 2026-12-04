@@ -1,0 +1,58 @@
+.magazine-cover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 32px;
+  color: #fff;
+  background-size: cover;
+  background-position: center;
+  border-radius: 2px 8px 8px 2px;
+  backface-visibility: hidden;
+}
+.cover-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.cover-logo {
+  margin-top: -15px;
+  font-family: "Play", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 47px;
+  letter-spacing: 2px;
+}
+.cover-issue {
+  margin-left: 60px;
+  font-family: "Noto Sans Mono", monospace;
+  font-weight: 300;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+.cover-title {
+  text-align: left;
+  /* width: 100%; */
+}
+.cover-title h1 {
+  margin-top: -350px;
+  margin-left: -10px;
+  letter-spacing: 20px;
+  font-family: "Noto Sans Mono", monospace;
+  font-weight: 500;
+  font-size: clamp(20px, 5vw, 40px);
+  line-height: 1.2;
+  letter-spacing: 2px;
+}
+.cover-bottom {
+  margin-left: -18px;
+  margin-top: -20px;
+  font-family: "Noto Sans Mono", monospace;
+  font-weight: 300;
+  font-size: 14px;
+  text-align: left;
+}

@@ -1,0 +1,139 @@
+.travel-magazine {
+  width: 100%;
+  min-height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  perspective: 2000px;
+}
+
+.magazine-book {
+  position: relative;
+  width: 1000px;
+  height: 680px;
+  max-width: 100%;
+  margin: 0 auto;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.15));
+}
+
+.magazine-spread {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  z-index: 1;
+}
+
+.magazine-right-page {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  background: #fbfbfa;
+}
+
+.cover-sheet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  z-index: 5;
+}
+.inner-sheet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  z-index: 3;
+}
+
+.inner-sheet.inner-on-top {
+  z-index: 6;
+}
+
+.inside-cover span {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.inside-cover h2 {
+  font-family: "Play", sans-serif;
+  font-size: 28px;
+  margin: 0;
+}
+
+.inside-cover p {
+  font-size: 11px;
+  margin: 0;
+}
+
+.inside-cover small {
+  margin-top: 20px;
+  font-size: 9px;
+}
+
+/* Magazine spine and page shadows */
+
+.magazine-book::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 24px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.02),
+    rgba(0, 0, 0, 0.16),
+    rgba(0, 0, 0, 0.02)
+  );
+  z-index: 10;
+  pointer-events: none;
+}
+
+.magazine-right-page {
+  box-shadow:
+    inset 12px 0 18px -16px rgba(0, 0, 0, 0.35),
+    inset -5px 0 10px -8px rgba(0, 0, 0, 0.12);
+}
+
+.inside-cover {
+  box-shadow: inset -12px 0 18px -16px rgba(0, 0, 0, 0.35);
+}
+/* Mobile magazine layout */
+
+@media (max-width: 768px) {
+  .travel-magazine {
+    min-height: auto;
+    padding: 30px 15px;
+    perspective: 1500px;
+  }
+
+  .magazine-book {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  .magazine-spread {
+    display: none;
+  }
+
+  .cover-sheet,
+  .inner-sheet {
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .magazine-book::after {
+    display: none;
+  }
+}
