@@ -28,7 +28,6 @@
   letter-spacing: 2px;
 }
 .cover-issue {
-  margin-left: 60px;
   font-family: "Noto Sans Mono", monospace;
   font-weight: 300;
   font-size: 14px;
@@ -40,13 +39,13 @@
 }
 .cover-title h1 {
   margin-top: -350px;
-  margin-left: -10px;
+  margin-left: -80x;
   letter-spacing: 20px;
   font-family: "Noto Sans Mono", monospace;
   font-weight: 500;
   font-size: clamp(20px, 5vw, 40px);
   line-height: 1.2;
-  letter-spacing: 2px;
+  letter-spacing: 2.5px;
 }
 .cover-bottom {
   margin-left: -18px;
