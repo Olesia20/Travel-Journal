@@ -162,8 +162,9 @@
     height: auto;
     aspect-ratio: 3 / 4;
     transform-style: preserve-3d;
-    filter: drop-shadow(3px 5px 5px rgba(0, 0, 0, 0.546))
-      drop-shadow(10px 14px 18px rgba(0, 0, 0, 0.619));
+    filter: none;
+    /* filter: drop-shadow(3px 5px 5px rgba(0, 0, 0, 0.546))
+      drop-shadow(10px 14px 18px rgba(0, 0, 0, 0.619)); */
   }
   .desktop-magazine {
     display: none;
@@ -180,6 +181,7 @@
     background: #fbfbfa;
     overflow: hidden;
     isolation: isolate;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.719);
   }
   .mobile-sheet {
     position: absolute;
