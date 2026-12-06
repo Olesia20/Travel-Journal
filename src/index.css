@@ -1,10 +1,37 @@
 * {
   box-sizing: border-box;
 }
-body{
+body {
   margin: 0;
   background: #f4f3ef;
 }
+.travel-journal {
+  --site-bg: #f4f3ef;
+  --site-text: #242424;
+  --header-border: #d8d6d0;
+  --menu-bg: #fbfbfa;
+  --menu-text: #242424;
+
+  min-height: 100vh;
+  background: var(--site-bg);
+  color: var(--site-text);
+  transition:
+    background 0.35s ease,
+    color 0.35s ease;
+}
+
+.travel-journal[data-theme="dark"] {
+  --site-bg: #020202;
+  --site-text: #f1f0ec;
+  --header-border: #393939;
+  --menu-bg: #222222;
+  --menu-text: #f1f0ec;
+}
+
+body:has(.travel-journal[data-theme="dark"]) {
+  background: #171717;
+}
+
 .travel-journal h1 {
   font-family: "Play", sans-serif;
   font-weight: 700;

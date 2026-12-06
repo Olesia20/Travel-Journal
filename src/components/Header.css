@@ -5,7 +5,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #d8d6d0;
+  border-bottom: 1px solid var(--header-border);
 }
 .header-logo {
   font-family: "Play", sans-serif;
@@ -30,6 +30,7 @@
 .header-settings {
   display: flex;
   gap: 15px;
+  margin-right: 30px;
 }
 .header-settings button {
   background: none;
@@ -117,7 +118,7 @@
     flex-direction: column;
     gap: 0;
     padding: 12px 20px;
-    background: #fbfbfa;
+    background: var(--menu-bg);
     border-bottom: 1px solid #d8d6d0;
   }
   .header-nav.is-open {
@@ -125,12 +126,13 @@
   }
   .header-nav a {
     padding: 14px 0;
-    color: #242424;
+    color: var(--menu-text);
   }
   .header-settings {
     grid-column: 3;
     grid-row: 1;
     gap: 8px;
     align-items: center;
+    margin-right: 10px;
   }
 }

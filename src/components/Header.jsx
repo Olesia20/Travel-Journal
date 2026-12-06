@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./Header.css";
 
-function Header({ language, setLanguage }) {
+function Header({ language, setLanguage, theme, toggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     <header className="header">
@@ -40,7 +40,13 @@ function Header({ language, setLanguage }) {
             UA
           </button>
         </div>
-        <button className="theme-button">*</button>
+        <button
+          className="theme-button"
+          onClick={toggleTheme}
+          aria-label="Toggle color theme"
+        >
+          {theme === "ligth" ? "☾" : "*"}
+        </button>
       </div>
     </header>
   );
