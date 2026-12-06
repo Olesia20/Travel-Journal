@@ -188,7 +188,6 @@ function TravelMagazine({ language }) {
                     <span>{t.independentEdition}</span>
                     <h2>TRAVEL JOURNAL</h2>
                   </div>
-
                   <div className="editorial-right">
                     <p>{t.editorialTeam}</p>
                     <p>{t.creativeDirection}</p>

@@ -1,16 +1,30 @@
+import { useState } from "react";
 import "./Header.css";
 
 function Header({ language, setLanguage }) {
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <header className="header">
+      <button
+        className="menu-toggle"
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label="Toggle menu"
+        aria-expanded={menuOpen}
+      >
+        ☰
+      </button>
       <div className="header-logo">TRAVEL JOURNAL</div>
-
-      <nav className="header-nav">
-        <a href="#destinations">DESTINATIONS</a>
-        <a href="#journal">JOURNAL</a>
-        <a href="#about">ABOUT</a>
+      <nav className={`header-nav ${menuOpen ? "is-open" : ""}`}>
+        <a href="#destination" onClick={() => setMenuOpen(false)}>
+          DESTINATIO
+        </a>
+        <a href="#journal" onClick={() => setMenuOpen(false)}>
+          JOURNAL
+        </a>
+        <a href="#about" onClick={() => setManuOpen(false)}>
+          ABOUT
+        </a>
       </nav>
-
       <div className="header-settings">
         <div className="language-switch">
           <button
@@ -19,7 +33,6 @@ function Header({ language, setLanguage }) {
           >
             EN
           </button>
-
           <button
             className={language === "UA" ? "active" : ""}
             onClick={() => setLanguage("UA")}
@@ -27,7 +40,6 @@ function Header({ language, setLanguage }) {
             UA
           </button>
         </div>
-
         <button className="theme-button">*</button>
       </div>
     </header>

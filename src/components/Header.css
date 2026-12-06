@@ -1,4 +1,5 @@
 .header {
+  position: relative;
   width: 100%;
   padding: 28px 5px;
   display: flex;
@@ -74,4 +75,62 @@
   position: relative;
   z-index: 11;
   pointer-events: auto;
+}
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 24px;
+  cursor: pointer;
+}
+@media (max-width: 768px) {
+  .header {
+    padding: 18px 15px;
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    align-items: center;
+    gap: 8px;
+  }
+  .menu-toggle {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    padding: 0;
+  }
+  .header-logo {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: center;
+    font-size: 17px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .header-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    flex-direction: column;
+    gap: 0;
+    padding: 12px 20px;
+    background: #fbfbfa;
+    border-bottom: 1px solid #d8d6d0;
+  }
+  .header-nav.is-open {
+    display: flex;
+  }
+  .header-nav a {
+    padding: 14px 0;
+    color: #242424;
+  }
+  .header-settings {
+    grid-column: 3;
+    grid-row: 1;
+    gap: 8px;
+    align-items: center;
+  }
 }
