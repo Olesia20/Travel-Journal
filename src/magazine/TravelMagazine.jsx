@@ -5,6 +5,11 @@ import MagazineCover from "./MagazineCover";
 import MagazinePage from "./MagazinePage";
 import newYork11 from "../assets/images/new-york/11.jpg";
 import newYork9 from "../assets/images/new-york/9.jpg";
+import newYork14 from "../assets/images/new-york/14.jpg";
+import newYork7 from "../assets/images/new-york/7.jpg";
+import newYork18 from "../assets/images/new-york/18.jpg";
+import newYork10 from "../assets/images/new-york/10.jpg";
+import newYork17 from "../assets/images/new-york/17.jpg";
 function TravelMagazine({ language }) {
   const translations = {
     EN: {
@@ -24,6 +29,14 @@ function TravelMagazine({ language }) {
       artOfCity: "The Art of the City",
       artDescription:
         "Discover the architecture, culture and creative energy of New York.",
+      empireSubtitle: "NEW YORK · LANDMARKS",
+      empireTitle: "Empire State Building",
+      empireDescription:
+        "Rising above Midtown Manhattan, the Empire State Building has become one of New York’s most enduring symbols. Its Art Deco silhouette captures the ambition, energy and timeless spirit of the city.",
+      remembranceSubtitle: "NEW YORK · NEVER FORGOTTEN",
+      remembranceTitle: "A Place of Remembrance",
+      remembranceDescription:
+        "A place of silence, reflection and remembrance. The 9/11 Memorial honors the lives lost and the courage of those who came together in the face of tragedy. Here, the city remembers.",
     },
 
     UA: {
@@ -43,6 +56,14 @@ function TravelMagazine({ language }) {
       artOfCity: "Мистецтво міста",
       artDescription:
         "Відкрийте для себе архітектуру, культуру та творчу енергію Нью-Йорка.",
+      empireSubtitle: "НЬЮ-ЙОРК · ВИЗНАЧНІ МІСЦЯ",
+      empireTitle: "Емпайр-Стейт-Білдінг",
+      empireDescription:
+        "Підносячись над Мангеттеном, Емпайр-Стейт-Білдінг став одним із найвпізнаваніших символів Нью-Йорка. Його архітектура в стилі ар-деко втілює амбіції, енергію та неповторний дух міста.",
+      remembranceSubtitle: "НЬЮ-ЙОРК · ПАМ'ЯТАЄМО",
+      remembranceTitle: "Місце пам’яті",
+      remembranceDescription:
+        "Місце тиші, роздумів і пам’яті. Меморіал 11 вересня вшановує загиблих і мужність тих, хто об’єднався перед обличчям трагедії. Тут місто пам’ятає.",
     },
   };
 
@@ -108,17 +129,21 @@ function TravelMagazine({ language }) {
 
     <MagazinePage
       key="page-04"
-      subtitle="CITY STORIES"
-      title={t.energyManhattan}
-      description={t.manhattanDescription}
+      leftImage={newYork14}
+      rightImage={newYork7}
+      bottomImage={newYork18}
+      subtitle={t.empireSubtitle}
+      title={t.empireTitle}
+      description={t.empireDescription}
       pageNumber="04"
     />,
-
     <MagazinePage
       key="page-05"
-      subtitle={t.newYork}
-      title={t.artOfCity}
-      description={t.artDescription}
+      memorialTopImage={newYork10}
+      bottomImage={newYork17}
+      subtitle={t.remembranceSubtitle}
+      title={t.remembranceTitle}
+      description={t.remembranceDescription}
       pageNumber="05"
     />,
   ];
@@ -168,9 +193,11 @@ function TravelMagazine({ language }) {
           <div className="magazine-spread">
             <div className="magazine-right-page">
               <MagazinePage
-                subtitle={t.newYork}
-                title={t.artOfCity}
-                description={t.artDescription}
+                memorialTopImage={newYork10}
+                bottomImage={newYork17}
+                subtitle={t.remembranceSubtitle}
+                title={t.remembranceTitle}
+                description={t.remembranceDescription}
                 pageNumber="05"
               />
             </div>
@@ -221,9 +248,12 @@ function TravelMagazine({ language }) {
             }
             back={
               <MagazinePage
-                subtitle="CITY STORIES"
-                title="The Energy of Manhattan"
-                description="A city of contrasts, iconic architecture and endless discoveries."
+                leftImage={newYork14}
+                rightImage={newYork7}
+                bottomImage={newYork18}
+                subtitle={t.empireSubtitle}
+                title={t.empireTitle}
+                description={t.empireDescription}
                 pageNumber="04"
               />
             }
