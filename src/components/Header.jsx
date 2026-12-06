@@ -1,10 +1,6 @@
-import { useState } from "react";
 import "./Header.css";
 
-function Header() {
-  const [language, setLanguage] = useState("EN");
-  console.log("Current language:", language);
-
+function Header({ language, setLanguage }) {
   return (
     <header className="header">
       <div className="header-logo">TRAVEL JOURNAL</div>
@@ -26,14 +22,12 @@ function Header() {
 
           <button
             className={language === "UA" ? "active" : ""}
-            onClick={() => {
-              alert("UA Clicked!");
-              setLanguage("UA");
-            }}
+            onClick={() => setLanguage("UA")}
           >
             UA
           </button>
         </div>
+
         <button className="theme-button">*</button>
       </div>
     </header>

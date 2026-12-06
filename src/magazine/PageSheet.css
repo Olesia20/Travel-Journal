@@ -21,3 +21,7 @@
 .page-back {
   background: #fbfbfa;
 }
+.page-sheet.is-flipped.flip-backward {
+  transform: rotateY(180deg);
+  transform-origin: right center;
+}

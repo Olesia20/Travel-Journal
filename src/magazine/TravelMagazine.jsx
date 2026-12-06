@@ -1,43 +1,64 @@
 import { useState, useRef } from "react";
 import "./TravelMagazine.css";
-
 import PageSheet from "./PageSheet";
 import MagazineCover from "./MagazineCover";
 import MagazinePage from "./MagazinePage";
+import newYork11 from "../assets/images/new-york/11.jpg";
+import newYork9 from "../assets/images/new-york/9.jpg";
+function TravelMagazine({ language }) {
+  const translations = {
+    EN: {
+      independentEdition: "INDEPENDENT TRAVEL EDITION",
+      editorialTeam: "EDITORIAL TEAM",
+      creativeDirection: "Creative Direction & Design",
+      travelPhotography: "Travel Photography",
+      storiesDiscoveries: "Stories & Discoveries",
+      cityStories: "NEW YORK · CITY STORIES",
+      cityOfContrasts: "A City of Contrasts",
+      cityDescription:
+        "Beyond the iconic skyline, there is another New York — vibrant, unexpected and full of stories. A city where every street has its own voice.",
+      energyManhattan: "The Energy of Manhattan",
+      manhattanDescription:
+        "A city of contrasts, iconic architecture and endless discoveries.",
+      newYork: "NEW YORK · USA",
+      artOfCity: "The Art of the City",
+      artDescription:
+        "Discover the architecture, culture and creative energy of New York.",
+    },
 
-function TravelMagazine() {
+    UA: {
+      independentEdition: "НЕЗАЛЕЖНЕ ТРЕВЕЛ-ВИДАННЯ",
+      editorialTeam: "РЕДАКЦІЙНА КОМАНДА",
+      creativeDirection: "Креативний напрямок та дизайн",
+      travelPhotography: "Тревел-фотографія",
+      storiesDiscoveries: "Історії та відкриття",
+      cityStories: "НЬЮ-ЙОРК · ІСТОРІЇ МІСТА",
+      cityOfContrasts: "Місто контрастів",
+      cityDescription:
+        "За межами культового хмарочосного силуету існує інший Нью-Йорк — яскравий, непередбачуваний і сповнений історій. Місто, де кожна вулиця має власний голос.",
+      energyManhattan: "Енергія Мангеттена",
+      manhattanDescription:
+        "Місто контрастів, культової архітектури та нескінченних відкриттів.",
+      newYork: "НЬЮ-ЙОРК · США",
+      artOfCity: "Мистецтво міста",
+      artDescription:
+        "Відкрийте для себе архітектуру, культуру та творчу енергію Нью-Йорка.",
+    },
+  };
+
+  const t = translations[language];
+
   const [currentPage, setCurrentPage] = useState(0);
   const [innerOnTop, setInnerOnTop] = useState(false);
+
+  const [mobilePage, setMobilePage] = useState(0);
+  const [mobileFlipped, setMobileFlipped] = useState(false);
+  const [mobileDirection, setMobileDirection] = useState("forward");
+
   const touchStartX = useRef(0);
 
-  function handleNextPage() {
-    if (currentPage === 0) {
-      setCurrentPage(1);
-    } else if (currentPage === 1) {
-      setInnerOnTop(true);
-      setCurrentPage(2);
-    }
-  }
-  function handlePreviousPage() {
-    if (currentPage === 2) {
-      setCurrentPage(1);
-    } else if (currentPage === 1) {
-      setCurrentPage(0);
-    }
-  }
-  function handleTouchStart(event) {
-    touchStartX.current = event.touches[0].clientX;
-  }
-  function handleTouchEnd(event) {
-    const touchEndX = event.changedTouches[0].clientX;
-    const difference = touchStartX.current - touchEndX;
+  // DESKTOP NAVIGATION
 
-    if (difference > 50) {
-      handleNextPage();
-    } else if (difference < -50) {
-      handlePreviousPage();
-    }
-  }
   function handleInnerClick() {
     if (currentPage === 1) {
       setInnerOnTop(true);
@@ -48,70 +69,197 @@ function TravelMagazine() {
   }
   function handleInnerTransitionEnd(event) {
     if (event.propertyName !== "transform") return;
+
     if (currentPage === 1) {
       setInnerOnTop(false);
     }
   }
 
+  // MOBILE PAGES
+
+  const mobilePages = [
+    <MagazineCover key="cover" />,
+
+    <div className="inside-cover" key="inside-cover">
+      <div className="editorial-overlay"></div>
+      <div className="editorial-content">
+        <span>{t.independentEdition}</span>
+        <h2>TRAVEL JOURNAL</h2>
+        <div className="editorial-details">
+          <p>{t.editorialTeam}</p>
+          <p>{t.creativeDirection}</p>
+          <p>{t.travelPhotography}</p>
+          <p>{t.storiesDiscoveries}</p>
+          <small>NEW YORK · ISSUE 01 · 2026</small>
+          <small>© TRAVEL JOURNAL</small>
+        </div>
+      </div>
+    </div>,
+
+    <MagazinePage
+      key="page-03"
+      topImage={newYork11}
+      bottomImage={newYork9}
+      subtitle={t.cityStories}
+      title={t.cityOfContrasts}
+      description={t.cityDescription}
+      pageNumber="03"
+    />,
+
+    <MagazinePage
+      key="page-04"
+      subtitle="CITY STORIES"
+      title={t.energyManhattan}
+      description={t.manhattanDescription}
+      pageNumber="04"
+    />,
+
+    <MagazinePage
+      key="page-05"
+      subtitle={t.newYork}
+      title={t.artOfCity}
+      description={t.artDescription}
+      pageNumber="05"
+    />,
+  ];
+
+  function handleTouchStart(event) {
+    touchStartX.current = event.touches[0].clientX;
+  }
+
+  function handleTouchEnd(event) {
+    if (mobileFlipped) return;
+
+    const touchEndX = event.changedTouches[0].clientX;
+    const difference = touchStartX.current - touchEndX;
+
+    if (Math.abs(difference) < 50) return;
+
+    if (difference > 0 && mobilePage < mobilePages.length - 1) {
+      setMobileDirection("forward");
+      setMobileFlipped(true);
+    } else if (difference < 0 && mobilePage > 0) {
+      setMobileDirection("backward");
+      setMobileFlipped(true);
+    }
+  }
+
+  function handleMobileTransitionEnd(event) {
+    if (event.target !== event.currentTarget) return;
+    if (event.propertyName !== "transform") return;
+    if (!mobileFlipped) return;
+
+    setMobilePage((page) =>
+      mobileDirection === "forward" ? page + 1 : page - 1,
+    );
+    setMobileFlipped(false);
+  }
+
+  const targetMobilePage =
+    mobileDirection === "forward" ? mobilePage + 1 : mobilePage - 1;
+  const nextMobilePage = mobilePages[targetMobilePage];
+
   return (
     <div className="travel-magazine">
-      <div
-        className="magazine-book"
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-      >
-        {/* Наступна сторінка під аркушем — 05 */}
-        <div className="magazine-spread">
-          <div className="magazine-right-page">
-            <MagazinePage
-              subtitle="NEW YORK · USA"
-              title="The Art of the City"
-              description="Discover the architecture, culture and creative energy of New York."
-              pageNumber="05"
-            />
+      <div className="magazine-book">
+        {/* DESKTOP VERSION */}
+
+        <div className="desktop-magazine">
+          <div className="magazine-spread">
+            <div className="magazine-right-page">
+              <MagazinePage
+                subtitle={t.newYork}
+                title={t.artOfCity}
+                description={t.artDescription}
+                pageNumber="05"
+              />
+            </div>
+          </div>
+
+          <PageSheet
+            className="cover-sheet"
+            front={<MagazineCover />}
+            back={
+              <div className="inside-cover">
+                <div className="editorial-overlay"></div>
+
+                <div className="editorial-top">
+                  <div className="editorial-left">
+                    <span>{t.independentEdition}</span>
+                    <h2>TRAVEL JOURNAL</h2>
+                  </div>
+
+                  <div className="editorial-right">
+                    <p>{t.editorialTeam}</p>
+                    <p>{t.creativeDirection}</p>
+                    <p>{t.travelPhotography}</p>
+                    <p>{t.storiesDiscoveries}</p>
+
+                    <small>
+                      NEW YORK · ISSUE 01 · 2026
+                      <br />© TRAVEL JOURNAL
+                    </small>
+                  </div>
+                </div>
+              </div>
+            }
+            flipped={currentPage > 0}
+            onClick={() => setCurrentPage(currentPage === 0 ? 1 : 0)}
+          />
+
+          <PageSheet
+            className={`inner-sheet ${innerOnTop ? "inner-on-top" : ""}`}
+            front={
+              <MagazinePage
+                key="page-03"
+                topImage={newYork11}
+                bottomImage={newYork9}
+                subtitle={t.cityStories}
+                title={t.cityOfContrasts}
+                description={t.cityDescription}
+                pageNumber="03"
+              />
+            }
+            back={
+              <MagazinePage
+                subtitle="CITY STORIES"
+                title="The Energy of Manhattan"
+                description="A city of contrasts, iconic architecture and endless discoveries."
+                pageNumber="04"
+              />
+            }
+            flipped={currentPage === 2}
+            onClick={handleInnerClick}
+            onTransitionEnd={handleInnerTransitionEnd}
+          />
+        </div>
+        {/* MOBILE VERSION */}
+        <div
+          className="mobile-magazine"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          {/* Сторінка під аркушем */}
+          {mobileFlipped && (
+            <div className="mobile-under-page">{nextMobilePage}</div>
+          )}
+
+          {/* Аркуш, який перегортаємо */}
+          <PageSheet
+            key={mobilePage}
+            className={`mobile-sheet ${
+              mobileDirection === "backward" ? "flip-backward" : ""
+            }`}
+            front={mobilePages[mobilePage]}
+            back={nextMobilePage || mobilePages[mobilePage]}
+            flipped={mobileFlipped}
+            onTransitionEnd={handleMobileTransitionEnd}
+          />
+
+          <div className="mobile-page-indicator">
+            {String(mobilePage + 1).padStart(2, "0")} / 05
           </div>
         </div>
-
-        {/* Обкладинка — 01 / 02 */}
-        <PageSheet
-          className="cover-sheet"
-          front={<MagazineCover />}
-          back={
-            <div className="inside-cover">
-              <span>INDEPENDENT TRAVEL EDITION</span>
-              <h2>TRAVEL JOURNAL</h2>
-              <p>Stories, places &amp; discoveries.</p>
-              <small>02 · 2026 · ISSUE 01</small>
-            </div>
-          }
-          flipped={currentPage > 0}
-          onClick={() => setCurrentPage(currentPage === 0 ? 1 : 0)}
-        />
-
-        {/* Внутрішній аркуш — 03 / 04 */}
-
-        <PageSheet
-          className={`inner-sheet ${innerOnTop ? "inner-on-top" : ""}`}
-          front={
-            <MagazinePage
-              subtitle="NEW YORK · USA"
-              title="The City That Never Sleeps"
-              description="A journey through the streets, architecture and atmosphere of New York."
-              pageNumber="03"
-            />
-          }
-          back={
-            <MagazinePage
-              subtitle="CITY STORIES"
-              title="The Energy of Manhattan"
-              description="A city of contrasts, iconic architecture and endless discoveries."
-              pageNumber="04"
-            />
-          }
-          flipped={currentPage === 2}
-          onClick={handleInnerClick}
-          onTransitionEnd={handleInnerTransitionEnd}
-        />
       </div>
     </div>
   );

@@ -7,24 +7,27 @@
   padding: 60px 20px;
   perspective: 2000px;
 }
-
+.mobile-magazine {
+  display: none;
+}
+.desktop-magazine {
+  display: block;
+}
 .magazine-book {
   position: relative;
-  width: 1000px;
-  height: 680px;
+  width: 1100px;
+  height: 750px;
   max-width: 100%;
   margin: 0 auto;
   transform-style: preserve-3d;
   filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.15));
 }
-
 .magazine-spread {
   position: absolute;
   inset: 0;
   background: transparent;
   z-index: 1;
 }
-
 .magazine-right-page {
   position: absolute;
   top: 0;
@@ -34,7 +37,6 @@
   overflow: hidden;
   background: #fbfbfa;
 }
-
 .cover-sheet {
   position: absolute;
   top: 0;
@@ -51,89 +53,190 @@
   height: 100%;
   z-index: 3;
 }
-
 .inner-sheet.inner-on-top {
   z-index: 6;
 }
 
-.inside-cover span {
-  font-size: 10px;
-  letter-spacing: 1.5px;
-}
-
-.inside-cover h2 {
-  font-family: "Play", sans-serif;
-  font-size: 28px;
-  margin: 0;
-}
-
-.inside-cover p {
-  font-size: 11px;
-  margin: 0;
-}
-
-.inside-cover small {
-  margin-top: 20px;
-  font-size: 9px;
-}
-
 /* Magazine spine and page shadows */
-
 .magazine-book::after {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 24px;
+  width: 20px;
   transform: translateX(-50%);
   background: linear-gradient(
     to right,
-    rgba(0, 0, 0, 0.02),
-    rgba(0, 0, 0, 0.16),
-    rgba(0, 0, 0, 0.02)
+    rgba(0, 0, 0, 0.01),
+    rgba(0, 0, 0, 0.09),
+    rgba(0, 0, 0, 0.01)
   );
+  filter: blur(5px);
   z-index: 10;
   pointer-events: none;
 }
-
-.magazine-right-page {
-  box-shadow:
-    inset 12px 0 18px -16px rgba(0, 0, 0, 0.35),
-    inset -5px 0 10px -8px rgba(0, 0, 0, 0.12);
-}
-
 .inside-cover {
-  box-shadow: inset -12px 0 18px -16px rgba(0, 0, 0, 0.35);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-image: url("/src/assets/images/new-york/16.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #fbfbfb;
 }
-/* Mobile magazine layout */
+.editorial-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.029);
+  z-index: 1;
+}
 
+.editorial-top {
+  background: rgba(0, 0, 0, 0.359);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding: 25px 35px;
+  box-sizing: border-box;
+}
+.editorial-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.editorial-left span {
+  font-family: "Noto Sans Mono", monospace;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+}
+.editorial-left h2 {
+  font-family: "Play", sans-serif;
+  font-size: 28px;
+  letter-spacing: 1px;
+  margin: 10px 0;
+}
+.editorial-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  font-family: "Noto Sans Mono", monospace;
+  font-size: 12px;
+  gap: 4px;
+}
+
+.editorial-right p {
+  margin: 0;
+}
+
+.editorial-right p:first-child {
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.editorial-right small {
+  font-size: 8px;
+  margin-top: 8px;
+}
+
+/* Mobile magazine layout */
 @media (max-width: 768px) {
   .travel-magazine {
     min-height: auto;
     padding: 30px 15px;
-    perspective: 1500px;
+    perspective: none;
   }
-
   .magazine-book {
     width: 100%;
     max-width: 420px;
     height: auto;
     aspect-ratio: 3 / 4;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.15));
   }
-
-  .magazine-spread {
+  .desktop-magazine {
     display: none;
   }
-
-  .cover-sheet,
-  .inner-sheet {
+  .mobile-magazine {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    perspective: 1200px;
+    perspective-origin: center center;
+    transform-style: preserve-3d;
+    touch-action: pan-y;
+    background: #fbfbfa;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .mobile-sheet {
+    position: absolute;
+    top: 0;
     left: 0;
     width: 100%;
     height: 100%;
+    z-index: 2;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    backface-visibility: visible;
   }
-
+  .mobile-sheet .page-front,
+  .mobile-sheet .page-back {
+    overflow: hidden;
+    background: #fbfbfa;
+  }
+  .mobile-sheet .magazine-cover,
+  .mobile-sheet .travel-page {
+    width: 100%;
+    height: 100%;
+  }
+  /* .mobile-sheet .inside-cover {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 35px 25px;
+    background: #fbfbfa;
+    color: #171717;
+  } */
+  .mobile-page-indicator {
+    position: absolute;
+    bottom: 12px;
+    right: 15px;
+    z-index: 5;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #777;
+    pointer-events: none;
+  }
   .magazine-book::after {
     display: none;
+  }
+  .mobile-under-page {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+    background: #fbfbfa;
+  }
+  .mobile-sheet {
+    z-index: 2;
+    transform-style: preserve-3d;
+    overflow: visible;
   }
 }
