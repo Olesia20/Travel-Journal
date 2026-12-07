@@ -10,6 +10,15 @@ import newYork7 from "../assets/images/new-york/7.jpg";
 import newYork18 from "../assets/images/new-york/18.jpg";
 import newYork10 from "../assets/images/new-york/10.jpg";
 import newYork17 from "../assets/images/new-york/17.jpg";
+import newYork2 from "../assets/images/new-york/2.jpg";
+import newYork5 from "../assets/images/new-york/5.jpg";
+import newYork1 from "../assets/images/new-york/1.jpg";
+import newYork8 from "../assets/images/new-york/8.jpg";
+import newYork12 from "../assets/images/new-york/12.jpg";
+import newYork15 from "../assets/images/new-york/15.jpg";
+import newYork20 from "../assets/images/new-york/20.jpg";
+import newYork4 from "../assets/images/new-york/4.jpg";
+import moma4 from "../assets/images/MoMa/moma4.jpg";
 function TravelMagazine({ language }) {
   const translations = {
     EN: {
@@ -37,20 +46,17 @@ function TravelMagazine({ language }) {
       remembranceTitle: "A Place of Remembrance",
       remembranceDescription:
         "A place of silence, reflection and remembrance. The 9/11 Memorial honors the lives lost and the courage of those who came together in the face of tragedy. Here, the city remembers.",
-      manhattanSubtitle: "NEW YORK · THE CITY",
-      manhattanTitle: "The Architecture of Manhattan",
-      manhattanDescription:
-        "A city shaped by ambition, where historic architecture meets the rhythm of modern life.",
+      momaEyebrow: "THE MUSEUM OF MODERN ART",
+      momaLogo: "MoMA",
+      momaDescription:
+        "Founded in 1929, MoMA brings together modern and contemporary art, design, architecture, photography and film.",
+      momaTitleLabel: "A WORLD OF MODERN ART",
 
-      hotelSubtitle: "NEW YORK · ABOVE THE CITY",
-      hotelTitle: "A View from Manhattan",
-      hotelDescription:
-        "From above, the city reveals another perspective — a breathtaking landscape of rooftops, streets and endless movement.",
-
-      timesSquareSubtitle: "NEW YORK · CITY LIGHTS",
-      timesSquareTitle: "The Heart of Times Square",
-      timesSquareDescription:
-        "Bright lights, giant screens and the energy of the crowds. Times Square captures the vibrant pulse of New York.",
+      batherLabel: "ARTWORK SPOTLIGHT",
+      batherTitle: "Pablo Picasso — Bather",
+      batherDetails: "1908–1909 · Oil on canvas · 129.8 × 96.8 cm",
+      batherDescription:
+        "Painted during the winter of 1908–1909, Bather reflects Picasso's movement towards early Cubism. The human figure is transformed into a composition of angular and curved forms, set against a simplified seaside landscape of sand, water and sky.",
     },
 
     UA: {
@@ -78,26 +84,21 @@ function TravelMagazine({ language }) {
       remembranceTitle: "Місце пам’яті",
       remembranceDescription:
         "Місце тиші, роздумів і пам’яті. Меморіал 11 вересня вшановує загиблих і мужність тих, хто об’єднався перед обличчям трагедії. Тут місто пам’ятає.",
-      manhattanSubtitle: "НЬЮ-ЙОРК · МІСТО",
-      manhattanTitle: "Архітектура Мангеттена",
-      manhattanDescription:
-        "Місто, сформоване амбіціями, де історична архітектура зустрічається з ритмом сучасного життя.",
+      momaEyebrow: "THE MUSEUM OF MODERN ART",
+      momaLogo: "MoMA",
+      momaDescription:
+        "Заснований у 1929 році, MoMA об'єднує колекції сучасного мистецтва, дизайну, архітектури, фотографії та кіно.",
+      momaTitleLabel: "СВІТ СУЧАСНОГО МИСТЕЦТВА",
 
-      hotelSubtitle: "НЬЮ-ЙОРК · НАД МІСТОМ",
-      hotelTitle: "Погляд на Мангеттен",
-      hotelDescription:
-        "З висоти місто відкривається по-іншому — захоплива панорама дахів, вулиць і нескінченного руху.",
-
-      timesSquareSubtitle: "НЬЮ-ЙОРК · ВОГНІ МІСТА",
-      timesSquareTitle: "Серце Таймс-сквер",
-      timesSquareDescription:
-        "Яскраві вогні, величезні екрани та енергія натовпу. Таймс-сквер передає пульс Нью-Йорка.",
+      batherLabel: "ІСТОРІЯ ОДНОГО ТВОРУ",
+      batherTitle: "Пабло Пікассо — Bather",
+      batherDetails: "1908–1909 · Полотно, олія · 129,8 × 96,8 см",
+      batherDescription:
+        "Створена взимку 1908–1909 років, картина «Купальниця» відображає рух Пікассо в напрямку раннього кубізму. Людська постать перетворюється на композицію з кутових і плавних форм на тлі спрощеного морського пейзажу — піску, води та неба.",
     },
   };
 
   const t = translations[language];
-  // const [currentPage, setCurrentPage] = useState(0);
-  // const [innerOnTop, setInnerOnTop] = useState(false);
   const [desktopStep, setDesktopStep] = useState(0);
   const [desktopZStep, setDesktopZStep] = useState(0);
   const [mobilePage, setMobilePage] = useState(0);
@@ -107,20 +108,6 @@ function TravelMagazine({ language }) {
 
   // DESKTOP NAVIGATION
 
-  // function handleInnerClick() {
-  //   if (currentPage === 1) {
-  //     setInnerOnTop(true);
-  //     setCurrentPage(2);
-  //   } else if (currentPage === 2) {
-  //     setCurrentPage(1);
-  //   }
-  // }
-  // function handleInnerTransitionEnd(event) {
-  //   if (event.propertyName !== "transform") return;
-  //   if (currentPage === 1) {
-  //     setInnerOnTop(false);
-  //   }
-  // }
   function handleDesktopSheetClick(index) {
     if (index === desktopStep && desktopStep < desktopSheets.length) {
       setDesktopStep(index + 1);
@@ -181,25 +168,32 @@ function TravelMagazine({ language }) {
       description={t.remembranceDescription}
       pageNumber="05"
     />,
+
     <MagazinePage
       key="page-06"
-      subtitle={t.manhattanSubtitle}
-      title={t.manhattanTitle}
-      description={t.manhattanDescription}
+      photoTopImage={newYork2}
+      photoBottomImage={newYork5}
       pageNumber="06"
     />,
     <MagazinePage
       key="page-07"
-      subtitle={t.hotelSubtitle}
-      title={t.hotelTitle}
-      description={t.hotelDescription}
+      topGalleryImages={[newYork8, newYork12]}
+      bottomGalleryImages={[newYork15, newYork20]}
       pageNumber="07"
     />,
+
     <MagazinePage
       key="page-08"
-      subtitle={t.timesSquareSubtitle}
-      title={t.timesSquareTitle}
-      description={t.timesSquareDescription}
+      isMoMA
+      image={moma4}
+      subtitle={t.momaEyebrow}
+      momaLogo={t.momaLogo}
+      titleLabel={t.momaTitleLabel}
+      description={t.momaDescription}
+      artworkLabel={t.batherLabel}
+      artworkTitle={t.batherTitle}
+      artworkDetails={t.batherDetails}
+      artworkDescription={t.batherDescription}
       pageNumber="08"
     />,
   ];
@@ -271,11 +265,11 @@ function TravelMagazine({ language }) {
           pageNumber="05"
         />
       ),
+
       back: (
         <MagazinePage
-          subtitle={t.manhattanSubtitle}
-          title={t.manhattanTitle}
-          description={t.manhattanDescription}
+          photoTopImage={newYork2}
+          photoBottomImage={newYork5}
           pageNumber="06"
         />
       ),
@@ -285,17 +279,24 @@ function TravelMagazine({ language }) {
       key: "pages-07-08",
       front: (
         <MagazinePage
-          subtitle={t.hotelSubtitle}
-          title={t.hotelTitle}
-          description={t.hotelDescription}
+          topGalleryImages={[newYork8, newYork12]}
+          bottomGalleryImages={[newYork15, newYork20]}
           pageNumber="07"
         />
       ),
+
       back: (
         <MagazinePage
-          subtitle={t.timesSquareSubtitle}
-          title={t.timesSquareTitle}
-          description={t.timesSquareDescription}
+          isMoMA
+          image={moma4}
+          subtitle={t.momaEyebrow}
+          momaLogo={t.momaLogo}
+          titleLabel={t.momaTitleLabel}
+          description={t.momaDescription}
+          artworkLabel={t.batherLabel}
+          artworkTitle={t.batherTitle}
+          artworkDetails={t.batherDetails}
+          artworkDescription={t.batherDescription}
           pageNumber="08"
         />
       ),

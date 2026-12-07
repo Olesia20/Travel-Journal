@@ -2,16 +2,102 @@ import "./MagazinePage.css";
 
 function MagazinePage({
   image,
+  isMoMA,
+  momaLogo,
+  titleLabel,
+  artworkLabel,
+  artworkTitle,
+  artworkDetails,
+  artworkDescription,
   topImage,
   bottomImage,
   leftImage,
   rightImage,
   memorialTopImage,
+  photoTopImage,
+  photoBottomImage,
+  topGalleryImages,
+  bottomGalleryImages,
   title,
   subtitle,
   description,
   pageNumber,
 }) {
+  // PAGE 08 — MoMA MUSEUM
+  if (isMoMA) {
+    return (
+      <div className="travel-page travel-page-moma">
+        <div className="moma-hero">
+          <img src={image} alt="Museum of Modern Art, New York" />
+          <div className="moma-heading">
+            <span>{subtitle}</span>
+            <h2>{momaLogo}</h2>
+            <p>{description}</p>
+          </div>
+        </div>
+        <div className="moma-content">
+          <div className="moma-artwork">
+            <p className="moma-title-label">{titleLabel}</p>
+
+            <div className="moma-artwork-details">
+              <span>{artworkLabel}</span>
+              <h3>{artworkTitle}</h3>
+              <small>{artworkDetails}</small>
+              <p>{artworkDescription}</p>
+            </div>
+          </div>
+        </div>
+        <span className="travel-page-number">{pageNumber}</span>
+      </div>
+    );
+  }
+
+  // PAGE 06 — TWO PHOTOS
+  if (photoTopImage && photoBottomImage) {
+    return (
+      <div className="travel-page travel-page-photo-pair">
+        <img
+          className="photo-pair-image photo-pair-top"
+          src={photoTopImage}
+          alt="New York city"
+        />
+        <img
+          className="photo-pair-image photo-pair-bottom"
+          src={photoBottomImage}
+          alt="New York city"
+        />
+        <span className="travel-page-number">{pageNumber}</span>
+      </div>
+    );
+  }
+  // PAGE 07 — TWO ROWS OF THREE PHOTOS
+  if (topGalleryImages && bottomGalleryImages) {
+    return (
+      <div className="travel-page travel-page-photo-grid">
+        <div className="photo-grid-row">
+          {topGalleryImages.map((photo, index) => (
+            <img
+              key={`top-${index}`}
+              src={photo}
+              alt={`New York city ${index + 1}`}
+            />
+          ))}
+        </div>
+
+        <div className="photo-grid-row">
+          {bottomGalleryImages.map((photo, index) => (
+            <img
+              key={`bottom-${index}`}
+              src={photo}
+              alt={`New York city ${index + 4}`}
+            />
+          ))}
+        </div>
+        <span className="travel-page-number">{pageNumber}</span>
+      </div>
+    );
+  }
+
   if (memorialTopImage && bottomImage) {
     return (
       <div className="travel-page travel-page-memorial">
@@ -37,6 +123,7 @@ function MagazinePage({
       </div>
     );
   }
+
   if (leftImage && rightImage && bottomImage) {
     return (
       <div className="travel-page travel-page-empire">
@@ -50,17 +137,16 @@ function MagazinePage({
           <h2>{title}</h2>
           {description && <p>{description}</p>}
         </div>
-
         <img
           className="empire-bottom-image"
           src={bottomImage}
           alt="New York city"
         />
-
         <span className="travel-page-number">{pageNumber}</span>
       </div>
     );
   }
+
   if (topImage && bottomImage) {
     return (
       <div className="travel-page travel-page-editorial">
@@ -83,6 +169,7 @@ function MagazinePage({
       </div>
     );
   }
+
   return (
     <div className="travel-page">
       {image && <img className="travel-page-image" src={image} alt={title} />}
