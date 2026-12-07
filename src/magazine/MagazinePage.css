@@ -227,3 +227,32 @@
   letter-spacing: 1px;
   z-index: 2;
 }
+@media (max-width: 768px) {
+  .travel-page-empire {
+    padding: 10px;
+  }
+  .travel-page-empire .empire-top-images {
+    height: 40%;
+    gap: 6px;
+  }
+  .travel-page-empire .empire-text {
+    max-width: 100%;
+    padding: 8px 3px;
+  }
+  .travel-page-empire .empire-text span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .travel-page-empire .empire-text h2 {
+    font-size: 16px;
+    line-height: 1.2;
+    margin: 1px 0;
+  }
+  .travel-page-empire .empire-text p {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .travel-page-empire .empire-bottom-image {
+    height: 40%;
+  }
+}

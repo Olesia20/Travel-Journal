@@ -37,6 +37,20 @@ function TravelMagazine({ language }) {
       remembranceTitle: "A Place of Remembrance",
       remembranceDescription:
         "A place of silence, reflection and remembrance. The 9/11 Memorial honors the lives lost and the courage of those who came together in the face of tragedy. Here, the city remembers.",
+      manhattanSubtitle: "NEW YORK · THE CITY",
+      manhattanTitle: "The Architecture of Manhattan",
+      manhattanDescription:
+        "A city shaped by ambition, where historic architecture meets the rhythm of modern life.",
+
+      hotelSubtitle: "NEW YORK · ABOVE THE CITY",
+      hotelTitle: "A View from Manhattan",
+      hotelDescription:
+        "From above, the city reveals another perspective — a breathtaking landscape of rooftops, streets and endless movement.",
+
+      timesSquareSubtitle: "NEW YORK · CITY LIGHTS",
+      timesSquareTitle: "The Heart of Times Square",
+      timesSquareDescription:
+        "Bright lights, giant screens and the energy of the crowds. Times Square captures the vibrant pulse of New York.",
     },
 
     UA: {
@@ -64,43 +78,66 @@ function TravelMagazine({ language }) {
       remembranceTitle: "Місце пам’яті",
       remembranceDescription:
         "Місце тиші, роздумів і пам’яті. Меморіал 11 вересня вшановує загиблих і мужність тих, хто об’єднався перед обличчям трагедії. Тут місто пам’ятає.",
+      manhattanSubtitle: "НЬЮ-ЙОРК · МІСТО",
+      manhattanTitle: "Архітектура Мангеттена",
+      manhattanDescription:
+        "Місто, сформоване амбіціями, де історична архітектура зустрічається з ритмом сучасного життя.",
+
+      hotelSubtitle: "НЬЮ-ЙОРК · НАД МІСТОМ",
+      hotelTitle: "Погляд на Мангеттен",
+      hotelDescription:
+        "З висоти місто відкривається по-іншому — захоплива панорама дахів, вулиць і нескінченного руху.",
+
+      timesSquareSubtitle: "НЬЮ-ЙОРК · ВОГНІ МІСТА",
+      timesSquareTitle: "Серце Таймс-сквер",
+      timesSquareDescription:
+        "Яскраві вогні, величезні екрани та енергія натовпу. Таймс-сквер передає пульс Нью-Йорка.",
     },
   };
 
   const t = translations[language];
-
-  const [currentPage, setCurrentPage] = useState(0);
-  const [innerOnTop, setInnerOnTop] = useState(false);
-
+  // const [currentPage, setCurrentPage] = useState(0);
+  // const [innerOnTop, setInnerOnTop] = useState(false);
+  const [desktopStep, setDesktopStep] = useState(0);
+  const [desktopZStep, setDesktopZStep] = useState(0);
   const [mobilePage, setMobilePage] = useState(0);
   const [mobileFlipped, setMobileFlipped] = useState(false);
   const [mobileDirection, setMobileDirection] = useState("forward");
-
   const touchStartX = useRef(0);
 
   // DESKTOP NAVIGATION
 
-  function handleInnerClick() {
-    if (currentPage === 1) {
-      setInnerOnTop(true);
-      setCurrentPage(2);
-    } else if (currentPage === 2) {
-      setCurrentPage(1);
+  // function handleInnerClick() {
+  //   if (currentPage === 1) {
+  //     setInnerOnTop(true);
+  //     setCurrentPage(2);
+  //   } else if (currentPage === 2) {
+  //     setCurrentPage(1);
+  //   }
+  // }
+  // function handleInnerTransitionEnd(event) {
+  //   if (event.propertyName !== "transform") return;
+  //   if (currentPage === 1) {
+  //     setInnerOnTop(false);
+  //   }
+  // }
+  function handleDesktopSheetClick(index) {
+    if (index === desktopStep && desktopStep < desktopSheets.length) {
+      setDesktopStep(index + 1);
+    } else if (index === desktopStep - 1) {
+      setDesktopZStep(index);
+      setDesktopStep(index);
     }
   }
-  function handleInnerTransitionEnd(event) {
+  function handleDesktopTransitionEnd(event) {
+    if (event.target !== event.currentTarget) return;
     if (event.propertyName !== "transform") return;
 
-    if (currentPage === 1) {
-      setInnerOnTop(false);
-    }
+    setDesktopZStep(desktopStep);
   }
-
   // MOBILE PAGES
-
   const mobilePages = [
     <MagazineCover key="cover" />,
-
     <div className="inside-cover" key="inside-cover">
       <div className="editorial-overlay"></div>
       <div className="editorial-content">
@@ -116,7 +153,6 @@ function TravelMagazine({ language }) {
         </div>
       </div>
     </div>,
-
     <MagazinePage
       key="page-03"
       topImage={newYork11}
@@ -126,7 +162,6 @@ function TravelMagazine({ language }) {
       description={t.cityDescription}
       pageNumber="03"
     />,
-
     <MagazinePage
       key="page-04"
       leftImage={newYork14}
@@ -146,6 +181,125 @@ function TravelMagazine({ language }) {
       description={t.remembranceDescription}
       pageNumber="05"
     />,
+    <MagazinePage
+      key="page-06"
+      subtitle={t.manhattanSubtitle}
+      title={t.manhattanTitle}
+      description={t.manhattanDescription}
+      pageNumber="06"
+    />,
+    <MagazinePage
+      key="page-07"
+      subtitle={t.hotelSubtitle}
+      title={t.hotelTitle}
+      description={t.hotelDescription}
+      pageNumber="07"
+    />,
+    <MagazinePage
+      key="page-08"
+      subtitle={t.timesSquareSubtitle}
+      title={t.timesSquareTitle}
+      description={t.timesSquareDescription}
+      pageNumber="08"
+    />,
+  ];
+  // DESKTOP MAGAZINE SHEETS
+  const desktopSheets = [
+    {
+      key: "cover",
+      front: <MagazineCover />,
+      back: (
+        <div className="inside-cover">
+          <div className="editorial-overlay"></div>
+
+          <div className="editorial-top">
+            <div className="editorial-left">
+              <span>{t.independentEdition}</span>
+              <h2>TRAVEL JOURNAL</h2>
+            </div>
+
+            <div className="editorial-right">
+              <p>{t.editorialTeam}</p>
+              <p>{t.creativeDirection}</p>
+              <p>{t.travelPhotography}</p>
+              <p>{t.storiesDiscoveries}</p>
+
+              <small>
+                NEW YORK · ISSUE 01 · 2026
+                <br />© TRAVEL JOURNAL
+              </small>
+            </div>
+          </div>
+        </div>
+      ),
+    },
+
+    {
+      key: "pages-03-04",
+      front: (
+        <MagazinePage
+          topImage={newYork11}
+          bottomImage={newYork9}
+          subtitle={t.cityStories}
+          title={t.cityOfContrasts}
+          description={t.cityDescription}
+          pageNumber="03"
+        />
+      ),
+      back: (
+        <MagazinePage
+          leftImage={newYork14}
+          rightImage={newYork7}
+          bottomImage={newYork18}
+          subtitle={t.empireSubtitle}
+          title={t.empireTitle}
+          description={t.empireDescription}
+          pageNumber="04"
+        />
+      ),
+    },
+
+    {
+      key: "pages-05-06",
+      front: (
+        <MagazinePage
+          memorialTopImage={newYork10}
+          bottomImage={newYork17}
+          subtitle={t.remembranceSubtitle}
+          title={t.remembranceTitle}
+          description={t.remembranceDescription}
+          pageNumber="05"
+        />
+      ),
+      back: (
+        <MagazinePage
+          subtitle={t.manhattanSubtitle}
+          title={t.manhattanTitle}
+          description={t.manhattanDescription}
+          pageNumber="06"
+        />
+      ),
+    },
+
+    {
+      key: "pages-07-08",
+      front: (
+        <MagazinePage
+          subtitle={t.hotelSubtitle}
+          title={t.hotelTitle}
+          description={t.hotelDescription}
+          pageNumber="07"
+        />
+      ),
+      back: (
+        <MagazinePage
+          subtitle={t.timesSquareSubtitle}
+          title={t.timesSquareTitle}
+          description={t.timesSquareDescription}
+          pageNumber="08"
+        />
+      ),
+    },
   ];
 
   function handleTouchStart(event) {
@@ -154,12 +308,9 @@ function TravelMagazine({ language }) {
 
   function handleTouchEnd(event) {
     if (mobileFlipped) return;
-
     const touchEndX = event.changedTouches[0].clientX;
     const difference = touchStartX.current - touchEndX;
-
     if (Math.abs(difference) < 50) return;
-
     if (difference > 0 && mobilePage < mobilePages.length - 1) {
       setMobileDirection("forward");
       setMobileFlipped(true);
@@ -191,76 +342,30 @@ function TravelMagazine({ language }) {
 
         <div className="desktop-magazine">
           <div className="magazine-spread">
-            <div className="magazine-right-page">
-              <MagazinePage
-                memorialTopImage={newYork10}
-                bottomImage={newYork17}
-                subtitle={t.remembranceSubtitle}
-                title={t.remembranceTitle}
-                description={t.remembranceDescription}
-                pageNumber="05"
-              />
-            </div>
+            <div className="magazine-right-page"></div>
           </div>
 
-          <PageSheet
-            className="cover-sheet"
-            front={<MagazineCover />}
-            back={
-              <div className="inside-cover">
-                <div className="editorial-overlay"></div>
-
-                <div className="editorial-top">
-                  <div className="editorial-left">
-                    <span>{t.independentEdition}</span>
-                    <h2>TRAVEL JOURNAL</h2>
-                  </div>
-                  <div className="editorial-right">
-                    <p>{t.editorialTeam}</p>
-                    <p>{t.creativeDirection}</p>
-                    <p>{t.travelPhotography}</p>
-                    <p>{t.storiesDiscoveries}</p>
-
-                    <small>
-                      NEW YORK · ISSUE 01 · 2026
-                      <br />© TRAVEL JOURNAL
-                    </small>
-                  </div>
-                </div>
-              </div>
-            }
-            flipped={currentPage > 0}
-            onClick={() => setCurrentPage(currentPage === 0 ? 1 : 0)}
-          />
-
-          <PageSheet
-            className={`inner-sheet ${innerOnTop ? "inner-on-top" : ""}`}
-            front={
-              <MagazinePage
-                key="page-03"
-                topImage={newYork11}
-                bottomImage={newYork9}
-                subtitle={t.cityStories}
-                title={t.cityOfContrasts}
-                description={t.cityDescription}
-                pageNumber="03"
+          {desktopSheets.map((sheet, index) => (
+            <div
+              className="desktop-sheet-wrapper"
+              key={sheet.key}
+              style={{
+                zIndex:
+                  index < desktopZStep
+                    ? index + 1
+                    : desktopSheets.length - index + 2,
+              }}
+            >
+              <PageSheet
+                className="desktop-sheet"
+                front={sheet.front}
+                back={sheet.back}
+                flipped={desktopStep > index}
+                onClick={() => handleDesktopSheetClick(index)}
+                onTransitionEnd={handleDesktopTransitionEnd}
               />
-            }
-            back={
-              <MagazinePage
-                leftImage={newYork14}
-                rightImage={newYork7}
-                bottomImage={newYork18}
-                subtitle={t.empireSubtitle}
-                title={t.empireTitle}
-                description={t.empireDescription}
-                pageNumber="04"
-              />
-            }
-            flipped={currentPage === 2}
-            onClick={handleInnerClick}
-            onTransitionEnd={handleInnerTransitionEnd}
-          />
+            </div>
+          ))}
         </div>
         {/* MOBILE VERSION */}
         <div
@@ -272,7 +377,6 @@ function TravelMagazine({ language }) {
           {mobileFlipped && (
             <div className="mobile-under-page">{nextMobilePage}</div>
           )}
-
           {/* Аркуш, який перегортаємо */}
           <PageSheet
             key={mobilePage}
@@ -286,7 +390,8 @@ function TravelMagazine({ language }) {
           />
 
           <div className="mobile-page-indicator">
-            {String(mobilePage + 1).padStart(2, "0")} / 05
+            {String(mobilePage + 1).padStart(2, "0")} /{" "}
+            {String(mobilePages.length).padStart(2, "0")}
           </div>
         </div>
       </div>
