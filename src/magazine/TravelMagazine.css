@@ -320,3 +320,19 @@
     margin-top: 5px;
   }
 }
+/* DESKTOP PHOTO HOVER LAYER */
+@media (hover: hover) and (pointer: fine) {
+  .travel-page:has(img:hover) {
+    overflow: visible;
+    z-index: 100;
+  }
+
+  .desktop-sheet-wrapper:has(.travel-page img:hover) {
+    z-index: 1000 !important;
+  }
+
+  .magazine-right-page:has(.travel-page img:hover) {
+    overflow: visible;
+    z-index: 1000;
+  }
+}

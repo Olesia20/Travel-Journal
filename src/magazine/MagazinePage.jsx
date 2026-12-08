@@ -9,6 +9,7 @@ function MagazinePage({
   artworkTitle,
   artworkDetails,
   artworkDescription,
+  artworkGallery,
   topImage,
   bottomImage,
   leftImage,
@@ -47,6 +48,33 @@ function MagazinePage({
             </div>
           </div>
         </div>
+        <span className="travel-page-number">{pageNumber}</span>
+      </div>
+    );
+  }
+
+  // MoMA ARTWORK GALLERY
+  if (artworkGallery) {
+    return (
+      <div className="travel-page travel-page-moma-gallery">
+        <h2 className="moma-gallery-heading">THREE VISIONS OF MODERN ART</h2>
+
+        <div className="moma-gallery-top">
+          {artworkGallery.slice(0, 2).map((artwork, index) => (
+            <div className="moma-gallery-item" key={index}>
+              <img src={artwork.image} alt={artwork.title} />
+              <p>{artwork.caption}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="moma-gallery-bottom">
+          <div className="moma-gallery-item">
+            <img src={artworkGallery[2].image} alt={artworkGallery[2].title} />
+            <p>{artworkGallery[2].caption}</p>
+          </div>
+        </div>
+
         <span className="travel-page-number">{pageNumber}</span>
       </div>
     );

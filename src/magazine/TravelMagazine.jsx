@@ -19,6 +19,16 @@ import newYork15 from "../assets/images/new-york/15.jpg";
 import newYork20 from "../assets/images/new-york/20.jpg";
 import newYork4 from "../assets/images/new-york/4.jpg";
 import moma4 from "../assets/images/MoMa/moma4.jpg";
+import moma1 from "../assets/images/MoMa/moma1.jpg";
+import moma2 from "../assets/images/MoMa/moma2.jpg";
+import moma3 from "../assets/images/MoMa/moma3.jpg";
+import moma5 from "../assets/images/MoMa/moma5.jpg";
+import moma6 from "../assets/images/MoMa/moma6.jpg";
+import moma7 from "../assets/images/MoMa/moma7.jpg";
+import moma8 from "../assets/images/MoMa/moma8.jpg";
+import moma9 from "../assets/images/MoMa/moma9.jpg";
+import moma11 from "../assets/images/MoMa/moma11.jpg";
+import moma12 from "../assets/images/MoMa/moma12.jpg";
 function TravelMagazine({ language }) {
   const translations = {
     EN: {
@@ -196,6 +206,69 @@ function TravelMagazine({ language }) {
       artworkDescription={t.batherDescription}
       pageNumber="08"
     />,
+    <MagazinePage
+      key="page-09"
+      pageNumber="09"
+      artworkGallery={[
+        {
+          image: moma3,
+          title: "Mask of Fear",
+          caption: "Paul Klee — Mask of Fear — 1932",
+        },
+        {
+          image: moma11,
+          title: "Bauhaus Stairway",
+          caption: "Roy Lichtenstein — Bauhaus Stairway — 1988",
+        },
+        {
+          image: moma5,
+          title: "The Dream",
+          caption: "Henri Rousseau — The Dream — 1910",
+        },
+      ]}
+    />,
+    <MagazinePage
+      key="page-10"
+      pageNumber="10"
+      artworkGallery={[
+        {
+          image: moma6,
+          title: "The Starry Night",
+          caption: "Vincent van Gogh — The Starry Night — 1889",
+        },
+        {
+          image: moma2,
+          title: "Family Tree",
+          caption: "Frida Kahlo — My Grandparents, My Parents and I — 1936",
+        },
+        {
+          image: moma1,
+          title: "The Lovers",
+          caption: "René Magritte — The Lovers — 1928",
+        },
+      ]}
+    />,
+    <MagazinePage
+      key="page-11"
+      pageNumber="11"
+      artworkGallery={[
+        {
+          image: moma8,
+          title: "Portrait of Meijer de Haan",
+          caption: "Paul Gauguin — Portrait of Meijer de Haan — 1889",
+        },
+        {
+          image: moma12,
+          title: "A Dedicated Follower of Fashion",
+          caption: "Richard Hamilton — A Dedicated Follower of Fashion — 1980",
+        },
+        {
+          image: moma7,
+          title: "Emergency Room",
+          caption: "Robert Colescott — Emergency Room — 1989",
+        },
+      ]}
+    />,
   ];
   // DESKTOP MAGAZINE SHEETS
   const desktopSheets = [
@@ -301,6 +374,81 @@ function TravelMagazine({ language }) {
         />
       ),
     },
+
+    {
+      key: "pages-09-10",
+      front: (
+        <MagazinePage
+          artworkGallery={[
+            {
+              image: moma3,
+              title: "Mask of Fear",
+              caption: "Paul Klee — Mask of Fear — 1932",
+            },
+            {
+              image: moma11,
+              title: "Bauhaus Stairway",
+              caption: "Roy Lichtenstein — Bauhaus Stairway — 1988",
+            },
+            {
+              image: moma5,
+              title: "The Dream",
+              caption: "Henri Rousseau — The Dream — 1910",
+            },
+          ]}
+          pageNumber="09"
+        />
+      ),
+      back: (
+        <MagazinePage
+          artworkGallery={[
+            {
+              image: moma6,
+              title: "The Starry Night",
+              caption: "Vincent van Gogh — The Starry Night — 1889",
+            },
+            {
+              image: moma2,
+              title: "Family Tree",
+              caption: "Frida Kahlo — My Grandparents, My Parents and I — 1936",
+            },
+            {
+              image: moma1,
+              title: "The Lovers",
+              caption: "René Magritte — The Lovers — 1928",
+            },
+          ]}
+          pageNumber="10"
+        />
+      ),
+    },
+    {
+      key: "pages-11-12",
+      front: (
+        <MagazinePage
+          artworkGallery={[
+            {
+              image: moma8,
+              title: "Portrait of Meijer de Haan",
+              caption: "Paul Gauguin — Portrait of Meijer de Haan — 1889",
+            },
+            {
+              image: moma12,
+              title: "A Dedicated Follower of Fashion",
+              caption:
+                "Richard Hamilton — A Dedicated Follower of Fashion — 1980",
+            },
+            {
+              image: moma7,
+              title: "Emergency Room",
+              caption: "Robert Colescott — Emergency Room — 1989",
+            },
+          ]}
+          pageNumber="11"
+        />
+      ),
+      back: <MagazinePage pageNumber="12" />,
+    },
   ];
 
   function handleTouchStart(event) {
@@ -354,7 +502,7 @@ function TravelMagazine({ language }) {
                 zIndex:
                   index < desktopZStep
                     ? index + 1
-                    : desktopSheets.length - index + 2,
+                    : desktopSheets.length - index + desktopZStep + 2,
               }}
             >
               <PageSheet

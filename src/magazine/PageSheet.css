@@ -25,3 +25,21 @@
   transform: rotateY(180deg);
   transform-origin: right center;
 }
+/* FIX HOVER ON FLIPPED PAGES */
+@media (hover: hover) and (pointer: fine) {
+  .page-sheet .page-front {
+    pointer-events: auto;
+  }
+
+  .page-sheet .page-back {
+    pointer-events: none;
+  }
+
+  .page-sheet.is-flipped .page-front {
+    pointer-events: none;
+  }
+
+  .page-sheet.is-flipped .page-back {
+    pointer-events: auto;
+  }
+}
