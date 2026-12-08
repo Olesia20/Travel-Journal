@@ -458,6 +458,51 @@
 .travel-page-moma-gallery .travel-page-number {
   color: #242424;
 }
+/* GUGGENHEIM HERO HEADING */
+.guggenheim-heading h2 {
+  font-size: 40px;
+  margin-bottom: 0;
+}
+.guggenheim-heading p {
+  font-size: 20px;
+  margin-top: 320px;
+  max-width: 350px;
+  margin-bottom: -30px;
+}
+/* GUGGENHEIM FOUR-ARTWORK GALLERY */
+
+.travel-page-guggenheim-gallery {
+  justify-content: center;
+  background-color: #f9efe8;
+}
+
+.guggenheim-gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+  height: 100%;
+  border-bottom: 1px solid #242424;
+}
+
+.guggenheim-gallery-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.guggenheim-gallery-item img {
+  width: 100%;
+  height: 92%;
+  object-fit: contain;
+}
+
+.guggenheim-gallery-item p {
+  font-size: 10px;
+  line-height: 1.3;
+  margin-top: 6px;
+}
 @media (max-width: 768px) {
   .travel-page-empire {
     padding: 10px;
@@ -578,6 +623,15 @@
     height: 0;
     object-fit: contain;
   }
+  .guggenheim-heading h2 {
+    font-size: 33px;
+  }
+  .guggenheim-heading p {
+    font-size: 16px;
+    margin-top: 190px;
+    max-width: 270px;
+    margin-bottom: -20px;
+  }
 }
 /* PHOTO HOVER ZOOM */
 @media (hover: hover) and (pointer: fine) {
@@ -593,7 +647,6 @@
 }
 /* FIX PHOTO HOVER ON SPECIFIC PAGES */
 @media (hover: hover) and (pointer: fine) {
-
   /* PAGE 04 — EMPIRE STATE */
   .empire-top-images:has(img:hover) {
     position: relative;

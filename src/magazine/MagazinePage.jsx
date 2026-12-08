@@ -3,6 +3,8 @@ import "./MagazinePage.css";
 function MagazinePage({
   image,
   isMoMA,
+  isGuggenheim,
+  language,
   momaLogo,
   titleLabel,
   artworkLabel,
@@ -10,6 +12,7 @@ function MagazinePage({
   artworkDetails,
   artworkDescription,
   artworkGallery,
+  guggenheimGallery,
   topImage,
   bottomImage,
   leftImage,
@@ -52,26 +55,129 @@ function MagazinePage({
       </div>
     );
   }
+  // PAGE 12 — GUGGENHEIM MUSEUM
+  if (isGuggenheim) {
+    return (
+      <div className="travel-page travel-page-moma">
+        <div className="moma-hero">
+          <img src={image} alt="Solomon R. Guggenheim Museum, New York" />
 
+          <div className="moma-heading guggenheim-heading">
+            <span>
+              {language === "UA"
+                ? "НЬЮ-ЙОРК · МУЗЕЇ СВІТУ"
+                : "NEW YORK · MUSEUMS OF THE WORLD"}
+            </span>
+            <p>
+              {language === "UA"
+                ? "Мистецтво модернізму та сучасності"
+                : "Modern and contemporary art"}
+            </p>
+            <h2>
+              {language === "UA"
+                ? "МУЗЕЙ СОЛОМОНА Р. ГУГГЕНГАЙМА"
+                : "THE SOLOMON R. GUGGENHEIM MUSEUM"}
+            </h2>
+          </div>
+        </div>
+
+        <div className="moma-content">
+          <div className="moma-artwork">
+            <p className="moma-title-label">
+              {language === "UA" ? "НА ВИСТАВЦІ" : "ON VIEW"}
+            </p>
+
+            <div className="moma-artwork-details">
+              <span>{language === "UA" ? "АНДРЕ ДЕРЕН" : "ANDRÉ DERAIN"}</span>
+
+              <h3>
+                {language === "UA"
+                  ? "Портрет молодого чоловіка"
+                  : "Portrait of a Young Man"}
+              </h3>
+
+              <small>c. 1913–1914</small>
+            </div>
+          </div>
+        </div>
+
+        <span className="travel-page-number">{pageNumber}</span>
+      </div>
+    );
+  }
+  // GUGGENHEIM ARTWORK GALLERY
+  if (guggenheimGallery) {
+    return (
+      <div className="travel-page travel-page-guggenheim-gallery">
+        <div className="guggenheim-gallery-grid">
+          {guggenheimGallery.map((artwork, index) => (
+            <div className="guggenheim-gallery-item" key={index}>
+              <img
+                src={artwork.image}
+                alt={
+                  typeof artwork.title === "object"
+                    ? artwork.title[language]
+                    : artwork.title
+                }
+              />
+              <p>
+                {typeof artwork.caption === "object"
+                  ? artwork.caption[language]
+                  : artwork.caption}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <span className="travel-page-number">{pageNumber}</span>
+      </div>
+    );
+  }
   // MoMA ARTWORK GALLERY
   if (artworkGallery) {
     return (
       <div className="travel-page travel-page-moma-gallery">
-        <h2 className="moma-gallery-heading">THREE VISIONS OF MODERN ART</h2>
+        <h2 className="moma-gallery-heading">
+          {language === "UA"
+            ? "ТРИ ПОГЛЯДИ НА СУЧАСНЕ МИСТЕЦТВО"
+            : "THREE VISIONS OF MODERN ART"}
+        </h2>
 
         <div className="moma-gallery-top">
           {artworkGallery.slice(0, 2).map((artwork, index) => (
             <div className="moma-gallery-item" key={index}>
-              <img src={artwork.image} alt={artwork.title} />
-              <p>{artwork.caption}</p>
+              <img
+                src={artwork.image}
+                alt={
+                  typeof artwork.title === "object"
+                    ? artwork.title[language]
+                    : artwork.title
+                }
+              />
+              <p>
+                {typeof artwork.caption === "object"
+                  ? artwork.caption[language]
+                  : artwork.caption}
+              </p>
             </div>
           ))}
         </div>
 
         <div className="moma-gallery-bottom">
           <div className="moma-gallery-item">
-            <img src={artworkGallery[2].image} alt={artworkGallery[2].title} />
-            <p>{artworkGallery[2].caption}</p>
+            <img
+              src={artworkGallery[2].image}
+              alt={
+                typeof artworkGallery[2].title === "object"
+                  ? artworkGallery[2].title[language]
+                  : artworkGallery[2].title
+              }
+            />
+            <p>
+              {typeof artworkGallery[2].caption === "object"
+                ? artworkGallery[2].caption[language]
+                : artworkGallery[2].caption}
+            </p>
           </div>
         </div>
 

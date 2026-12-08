@@ -29,6 +29,15 @@ import moma8 from "../assets/images/MoMa/moma8.jpg";
 import moma9 from "../assets/images/MoMa/moma9.jpg";
 import moma11 from "../assets/images/MoMa/moma11.jpg";
 import moma12 from "../assets/images/MoMa/moma12.jpg";
+import gug1 from "../assets/images/solomon-moseum/gug1.jpg";
+import gug2 from "../assets/images/solomon-moseum/gug2.jpg";
+import gug5 from "../assets/images/solomon-moseum/gug5.jpg";
+import gug9 from "../assets/images/solomon-moseum/gug9.jpg";
+import gug11 from "../assets/images/solomon-moseum/gug11.jpg";
+import gug4 from "../assets/images/solomon-moseum/gug4.jpg";
+import gug6 from "../assets/images/solomon-moseum/gug6.jpg";
+import gug8 from "../assets/images/solomon-moseum/gug8.jpg";
+import gug10 from "../assets/images/solomon-moseum/gug10.jpg";
 function TravelMagazine({ language }) {
   const translations = {
     EN: {
@@ -109,6 +118,184 @@ function TravelMagazine({ language }) {
   };
 
   const t = translations[language];
+  const momaGallery09 = [
+    {
+      image: moma3,
+      title: { EN: "Mask of Fear", UA: "Маска страху" },
+      caption: {
+        EN: "Paul Klee — Mask of Fear — 1932",
+        UA: "Пауль Клее — Маска страху — 1932",
+      },
+    },
+    {
+      image: moma11,
+      title: { EN: "Bauhaus Stairway", UA: "Сходи Баухаузу" },
+      caption: {
+        EN: "Roy Lichtenstein — Bauhaus Stairway — 1988",
+        UA: "Рой Ліхтенштейн — Сходи Баухаузу — 1988",
+      },
+    },
+    {
+      image: moma5,
+      title: { EN: "The Dream", UA: "Сон" },
+      caption: {
+        EN: "Henri Rousseau — The Dream — 1910",
+        UA: "Анрі Руссо — Сон — 1910",
+      },
+    },
+  ];
+
+  const momaGallery10 = [
+    {
+      image: moma6,
+      title: { EN: "The Starry Night", UA: "Зоряна ніч" },
+      caption: {
+        EN: "Vincent van Gogh — The Starry Night — 1889",
+        UA: "Вінсент ван Гог — Зоряна ніч — 1889",
+      },
+    },
+    {
+      image: moma2,
+      title: { EN: "Family Tree", UA: "Родинне дерево" },
+      caption: {
+        EN: "Frida Kahlo — My Grandparents, My Parents and I — 1936",
+        UA: "Фріда Кало — Мої бабуся й дідусь, мої батьки та я — 1936",
+      },
+    },
+    {
+      image: moma1,
+      title: { EN: "The Lovers", UA: "Закохані" },
+      caption: {
+        EN: "René Magritte — The Lovers — 1928",
+        UA: "Рене Магрітт — Закохані — 1928",
+      },
+    },
+  ];
+
+  const momaGallery11 = [
+    {
+      image: moma8,
+      title: {
+        EN: "Portrait of Meijer de Haan",
+        UA: "Портрет Меєра де Гаана",
+      },
+      caption: {
+        EN: "Paul Gauguin — Portrait of Meijer de Haan — 1889",
+        UA: "Поль Гоген — Портрет Меєра де Гаана — 1889",
+      },
+    },
+    {
+      image: moma12,
+      title: {
+        EN: "A Dedicated Follower of Fashion",
+        UA: "Відданий послідовник моди",
+      },
+      caption: {
+        EN: "Richard Hamilton — A Dedicated Follower of Fashion — 1980",
+        UA: "Річард Гамільтон — Відданий послідовник моди — 1980",
+      },
+    },
+    {
+      image: moma7,
+      title: { EN: "Emergency Room", UA: "Відділення невідкладної допомоги" },
+      caption: {
+        EN: "Robert Colescott — Emergency Room — 1989",
+        UA: "Роберт Коулскотт — Відділення невідкладної допомоги — 1989",
+      },
+    },
+  ];
+  const guggenheimGallery13 = [
+    {
+      image: gug2,
+      title: {
+        EN: "Muse",
+        UA: "Музa",
+      },
+      caption: {
+        EN: "Constantin Brâncuși — Muse — 1912",
+        UA: "Константін Бринкуші — Муза — 1912",
+      },
+    },
+    {
+      image: gug5,
+      title: {
+        EN: "Soldier on a Folding Chair",
+        UA: "Солдат на складному стільці",
+      },
+      caption: {
+        EN: "Georges Seurat — Soldier on a Folding Chair — c. 1880–1881",
+        UA: "Жорж Сера — Солдат на складному стільці — близько 1880–1881",
+      },
+    },
+    {
+      image: gug9,
+      title: {
+        EN: "White Wagtail",
+        UA: "Біла плиска",
+      },
+      caption: {
+        EN: "Hilma af Klint — Nature Studies — 1919–1920",
+        UA: "Гільма аф Клінт — Етюди природи — 1919–1920",
+      },
+    },
+    {
+      image: gug11,
+      title: {
+        EN: "+ ×, Chapter 34",
+        UA: "+ ×, Розділ 34",
+      },
+      caption: {
+        EN: "R. H. Quaytman — + ×, Chapter 34 — 2018",
+        UA: "Р. Г. Квейтман — + ×, Розділ 34 — 2018",
+      },
+    },
+  ];
+  const guggenheimGallery15 = [
+    {
+      image: gug10,
+      title: {
+        EN: "The Dove, No. 13",
+        UA: "Голуб, № 13",
+      },
+      caption: {
+        EN: "Hilma af Klint — The Dove, No. 13 — 1915",
+        UA: "Гільма аф Клінт — Голуб, № 13 — 1915",
+      },
+    },
+    {
+      image: gug6,
+      title: {
+        EN: "The Seven-Pointed Star",
+        UA: "Семикутна зірка",
+      },
+      caption: {
+        EN: "Hilma af Klint — The Seven-Pointed Star — c. 1908",
+        UA: "Гільма аф Клінт — Семикутна зірка — близько 1908",
+      },
+    },
+    {
+      image: gug4,
+      title: {
+        EN: "Woman Ironing",
+        UA: "Жінка, що прасує",
+      },
+      caption: {
+        EN: "Pablo Picasso — Woman Ironing — 1904",
+        UA: "Пабло Пікассо — Жінка, що прасує — 1904",
+      },
+    },
+    {
+      image: gug8,
+      title: {
+        EN: "The Swan, No. 1",
+        UA: "Лебідь, № 1",
+      },
+      caption: {
+        EN: "Hilma af Klint — The Swan, No. 1 — 1915",
+        UA: "Гільма аф Клінт — Лебідь, № 1 — 1915",
+      },
+    },
+  ];
   const [desktopStep, setDesktopStep] = useState(0);
   const [desktopZStep, setDesktopZStep] = useState(0);
   const [mobilePage, setMobilePage] = useState(0);
@@ -209,66 +396,42 @@ function TravelMagazine({ language }) {
     <MagazinePage
       key="page-09"
       pageNumber="09"
-      artworkGallery={[
-        {
-          image: moma3,
-          title: "Mask of Fear",
-          caption: "Paul Klee — Mask of Fear — 1932",
-        },
-        {
-          image: moma11,
-          title: "Bauhaus Stairway",
-          caption: "Roy Lichtenstein — Bauhaus Stairway — 1988",
-        },
-        {
-          image: moma5,
-          title: "The Dream",
-          caption: "Henri Rousseau — The Dream — 1910",
-        },
-      ]}
+      language={language}
+      artworkGallery={momaGallery09}
     />,
     <MagazinePage
       key="page-10"
       pageNumber="10"
-      artworkGallery={[
-        {
-          image: moma6,
-          title: "The Starry Night",
-          caption: "Vincent van Gogh — The Starry Night — 1889",
-        },
-        {
-          image: moma2,
-          title: "Family Tree",
-          caption: "Frida Kahlo — My Grandparents, My Parents and I — 1936",
-        },
-        {
-          image: moma1,
-          title: "The Lovers",
-          caption: "René Magritte — The Lovers — 1928",
-        },
-      ]}
+      language={language}
+      artworkGallery={momaGallery10}
     />,
     <MagazinePage
       key="page-11"
       pageNumber="11"
-      artworkGallery={[
-        {
-          image: moma8,
-          title: "Portrait of Meijer de Haan",
-          caption: "Paul Gauguin — Portrait of Meijer de Haan — 1889",
-        },
-        {
-          image: moma12,
-          title: "A Dedicated Follower of Fashion",
-          caption: "Richard Hamilton — A Dedicated Follower of Fashion — 1980",
-        },
-        {
-          image: moma7,
-          title: "Emergency Room",
-          caption: "Robert Colescott — Emergency Room — 1989",
-        },
-      ]}
+      language={language}
+      artworkGallery={momaGallery11}
     />,
+    <MagazinePage
+      key="page-12"
+      image={gug1}
+      isGuggenheim
+      language={language}
+      pageNumber="12"
+    />,
+    <MagazinePage
+      key="page-13"
+      guggenheimGallery={guggenheimGallery13}
+      language={language}
+      pageNumber="13"
+    />,
+    <MagazinePage
+      key="page-14"
+      guggenheimGallery={guggenheimGallery15}
+      language={language}
+      pageNumber="14"
+    />,
+
+    <MagazinePage key="page-15" language={language} pageNumber="15" />,
   ];
   // DESKTOP MAGAZINE SHEETS
   const desktopSheets = [
@@ -379,45 +542,15 @@ function TravelMagazine({ language }) {
       key: "pages-09-10",
       front: (
         <MagazinePage
-          artworkGallery={[
-            {
-              image: moma3,
-              title: "Mask of Fear",
-              caption: "Paul Klee — Mask of Fear — 1932",
-            },
-            {
-              image: moma11,
-              title: "Bauhaus Stairway",
-              caption: "Roy Lichtenstein — Bauhaus Stairway — 1988",
-            },
-            {
-              image: moma5,
-              title: "The Dream",
-              caption: "Henri Rousseau — The Dream — 1910",
-            },
-          ]}
-          pageNumber="09"
+          language={language}
+          artworkGallery={momaGallery09}
+          pageNumber="9"
         />
       ),
       back: (
         <MagazinePage
-          artworkGallery={[
-            {
-              image: moma6,
-              title: "The Starry Night",
-              caption: "Vincent van Gogh — The Starry Night — 1889",
-            },
-            {
-              image: moma2,
-              title: "Family Tree",
-              caption: "Frida Kahlo — My Grandparents, My Parents and I — 1936",
-            },
-            {
-              image: moma1,
-              title: "The Lovers",
-              caption: "René Magritte — The Lovers — 1928",
-            },
-          ]}
+          language={language}
+          artworkGallery={momaGallery10}
           pageNumber="10"
         />
       ),
@@ -426,28 +559,42 @@ function TravelMagazine({ language }) {
       key: "pages-11-12",
       front: (
         <MagazinePage
-          artworkGallery={[
-            {
-              image: moma8,
-              title: "Portrait of Meijer de Haan",
-              caption: "Paul Gauguin — Portrait of Meijer de Haan — 1889",
-            },
-            {
-              image: moma12,
-              title: "A Dedicated Follower of Fashion",
-              caption:
-                "Richard Hamilton — A Dedicated Follower of Fashion — 1980",
-            },
-            {
-              image: moma7,
-              title: "Emergency Room",
-              caption: "Robert Colescott — Emergency Room — 1989",
-            },
-          ]}
+          language={language}
+          artworkGallery={momaGallery11}
           pageNumber="11"
         />
       ),
-      back: <MagazinePage pageNumber="12" />,
+      back: (
+        <MagazinePage
+          key="page-12"
+          image={gug1}
+          isGuggenheim
+          language={language}
+          pageNumber="12"
+        />
+      ),
+    },
+    {
+      key: "pages-13-14",
+      front: (
+        <MagazinePage
+          language={language}
+          guggenheimGallery={guggenheimGallery13}
+          pageNumber="13"
+        />
+      ),
+      back: (
+        <MagazinePage
+          language={language}
+          guggenheimGallery={guggenheimGallery15}
+          pageNumber="14"
+        />
+      ),
+    },
+    {
+      key: "pages-15-16",
+      front: <MagazinePage language={language} pageNumber="15" />,
+      back: <MagazinePage language={language} pageNumber="16" />,
     },
   ];
 
