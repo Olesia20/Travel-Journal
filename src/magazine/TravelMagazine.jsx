@@ -223,14 +223,14 @@ function TravelMagazine({ language, navigationTarget }) {
   ];
   const guggenheimGallery13 = [
     {
-      image: gug2,
+      image: gug1,
       title: {
-        EN: "Muse",
-        UA: "Музa",
+        EN: "Portrait of a Young Man",
+        UA: "Портрет молодого чоловіка",
       },
       caption: {
-        EN: "Constantin Brâncuși — Muse — 1912",
-        UA: "Константін Бринкуші — Муза — 1912",
+        EN: "André Derain — Portrait of a Young Man",
+        UA: "Андре Дерен — Портрет молодого чоловіка",
       },
     },
     {
@@ -452,7 +452,7 @@ function TravelMagazine({ language, navigationTarget }) {
     />,
     <MagazinePage
       key="page-12"
-      image={gug1}
+      image={gug2}
       isGuggenheim
       language={language}
       pageNumber="12"
@@ -660,7 +660,7 @@ function TravelMagazine({ language, navigationTarget }) {
       back: (
         <MagazinePage
           key="page-12"
-          image={gug1}
+          image={gug2}
           isGuggenheim
           language={language}
           pageNumber="12"

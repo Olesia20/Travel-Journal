@@ -53,14 +53,11 @@ function MagazinePage({
             </p>
             <p>{language === "UA" ? "" : ""}</p>
           </div>
-
           <div className="about-photo">
             <img src={aboutImage} alt="Travel journal author" />
           </div>
         </div>
-
         <div className="about-footer">All photographs by Olesia Kononova</div>
-
         <span className="travel-page-number">{pageNumber}</span>
       </div>
     );
@@ -80,7 +77,6 @@ function MagazinePage({
         <div className="moma-content">
           <div className="moma-artwork">
             <p className="moma-title-label">{titleLabel}</p>
-
             <div className="moma-artwork-details">
               <span>{artworkLabel}</span>
               <h3>{artworkTitle}</h3>
@@ -118,23 +114,20 @@ function MagazinePage({
             </h2>
           </div>
         </div>
-
         <div className="moma-content">
           <div className="moma-artwork">
             <p className="moma-title-label">
               {language === "UA" ? "НА ВИСТАВЦІ" : "ON VIEW"}
             </p>
-
             <div className="moma-artwork-details">
-              <span>{language === "UA" ? "АНДРЕ ДЕРЕН" : "ANDRÉ DERAIN"}</span>
-
-              <h3>
+              <span>
                 {language === "UA"
-                  ? "Портрет молодого чоловіка"
-                  : "Portrait of a Young Man"}
-              </h3>
+                  ? "Константін Бринкуші"
+                  : "Constantin Brâncuși"}
+              </span>
 
-              <small>c. 1913–1914</small>
+              <h3>{language === "UA" ? "Муза" : "Muse"}</h3>
+              <small>c. - 1912</small>
             </div>
           </div>
         </div>

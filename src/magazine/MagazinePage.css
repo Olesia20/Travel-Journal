@@ -357,22 +357,23 @@
 .moma-heading span {
   display: block;
   font-family: "Noto Sans Mono", monospace;
-  font-size: 25px;
+  font-size: 22px;
+  text-align: center;
   letter-spacing: 1.2px;
-  margin-top: 30px;
+  margin-top: 0px;
 }
 .moma-heading h2 {
   font-family: "Play", sans-serif;
   font-size: 70px;
   line-height: 1;
-  margin: 60px 0 0;
+  margin: 95px 0 0;
 }
 .moma-heading p {
   max-width: 150px;
   font-family: "Noto Sans Mono", monospace;
   font-size: 15px;
   line-height: 1.5;
-  margin-top: 12px;
+  margin-top: 20px;
 }
 .moma-content {
   position: absolute;
@@ -516,10 +517,10 @@
   margin-bottom: 0;
 }
 .guggenheim-heading p {
-  font-size: 20px;
-  margin-top: 320px;
+  font-size: 15px;
+  margin-top: 390px;
   max-width: 350px;
-  margin-bottom: -30px;
+  margin-bottom: -80px;
 }
 /* GUGGENHEIM FOUR-ARTWORK GALLERY */
 .travel-page-guggenheim-gallery {
