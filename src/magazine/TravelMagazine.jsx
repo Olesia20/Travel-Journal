@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import "./TravelMagazine.css";
 import PageSheet from "./PageSheet";
 import MagazineCover from "./MagazineCover";
@@ -38,7 +38,16 @@ import gug4 from "../assets/images/solomon-moseum/gug4.jpg";
 import gug6 from "../assets/images/solomon-moseum/gug6.jpg";
 import gug8 from "../assets/images/solomon-moseum/gug8.jpg";
 import gug10 from "../assets/images/solomon-moseum/gug10.jpg";
-function TravelMagazine({ language }) {
+import history1 from "../assets/images/museum-history/history1.jpg";
+import history2 from "../assets/images/museum-history/history2.jpg";
+import history3 from "../assets/images/museum-history/history3.jpg";
+import history4 from "../assets/images/museum-history/history4.jpg";
+import history6 from "../assets/images/museum-history/history6.jpg";
+import history7 from "../assets/images/museum-history/history7.jpg";
+import history8 from "../assets/images/museum-history/history8.jpg";
+import history9 from "../assets/images/museum-history/history9.jpg";
+import history10 from "../assets/images/museum-history/history10.jpg";
+function TravelMagazine({ language, navigationTarget }) {
   const translations = {
     EN: {
       independentEdition: "INDEPENDENT TRAVEL EDITION",
@@ -76,6 +85,10 @@ function TravelMagazine({ language }) {
       batherDetails: "1908–1909 · Oil on canvas · 129.8 × 96.8 cm",
       batherDescription:
         "Painted during the winter of 1908–1909, Bather reflects Picasso's movement towards early Cubism. The human figure is transformed into a composition of angular and curved forms, set against a simplified seaside landscape of sand, water and sky.",
+      naturalHistoryEyebrow: "NEW YORK · MUSEUMS OF THE WORLD",
+      naturalHistoryTitle: "AMERICAN MUSEUM OF NATURAL HISTORY",
+      naturalHistoryDescription:
+        "Discover the story of life on Earth — from prehistoric creatures to the wonders of the natural world.",
     },
 
     UA: {
@@ -115,6 +128,10 @@ function TravelMagazine({ language }) {
       batherDescription:
         "Створена взимку 1908–1909 років, картина «Купальниця» відображає рух Пікассо в напрямку раннього кубізму. Людська постать перетворюється на композицію з кутових і плавних форм на тлі спрощеного морського пейзажу — піску, води та неба.",
     },
+    naturalHistoryEyebrow: "НЬЮ-ЙОРК · МУЗЕЇ СВІТУ",
+    naturalHistoryTitle: "АМЕРИКАНСЬКИЙ МУЗЕЙ ПРИРОДНИЧОЇ ІСТОРІЇ",
+    naturalHistoryDescription:
+      "Відкрийте історію життя на Землі — від доісторичних істот до дивовижного світу природи.",
   };
 
   const t = translations[language];
@@ -302,9 +319,26 @@ function TravelMagazine({ language }) {
   const [mobileFlipped, setMobileFlipped] = useState(false);
   const [mobileDirection, setMobileDirection] = useState("forward");
   const touchStartX = useRef(0);
+  // MENU NAVIGATION
+  useEffect(() => {
+    if (!navigationTarget) return;
+    const navigation = {
+      destinations: { desktop: 1, mobile: 2 },
+      moma: { desktop: 4, mobile: 7 },
+      guggenheim: { desktop: 6, mobile: 11 },
+      history: { desktop: 7, mobile: 14 },
+      about: { desktop: 9, mobile: 17 },
+    };
+    const target = navigation[navigationTarget];
+    if (!target) return;
+    setDesktopStep(target.desktop);
+    setDesktopZStep(target.desktop);
+    setMobilePage(target.mobile);
+    setMobileFlipped(false);
+    setMobileDirection("forward");
+  }, [navigationTarget]);
 
   // DESKTOP NAVIGATION
-
   function handleDesktopSheetClick(index) {
     if (index === desktopStep && desktopStep < desktopSheets.length) {
       setDesktopStep(index + 1);
@@ -430,8 +464,35 @@ function TravelMagazine({ language }) {
       language={language}
       pageNumber="14"
     />,
-
-    <MagazinePage key="page-15" language={language} pageNumber="15" />,
+    <MagazinePage
+      key="page-15"
+      image={history1}
+      isNaturalHistory
+      language={language}
+      pageNumber="15"
+    />,
+    <MagazinePage
+      key="page-16"
+      topGalleryImages={[history8, history3]}
+      bottomGalleryImages={[history2, history10]}
+      naturalHistoryRightImage={history9}
+      naturalHistoryLayout
+      pageNumber="16"
+    />,
+    <MagazinePage
+      key="page-17"
+      topGalleryImages={[history6, history7]}
+      bottomGalleryImages={[history4]}
+      naturalHistoryPage17
+      pageNumber="17"
+    />,
+    <MagazinePage
+      key="page-18"
+      isAbout
+      aboutImage={newYork1}
+      language={language}
+      pageNumber="18"
+    />,
   ];
   // DESKTOP MAGAZINE SHEETS
   const desktopSheets = [
@@ -441,19 +502,16 @@ function TravelMagazine({ language }) {
       back: (
         <div className="inside-cover">
           <div className="editorial-overlay"></div>
-
           <div className="editorial-top">
             <div className="editorial-left">
               <span>{t.independentEdition}</span>
               <h2>TRAVEL JOURNAL</h2>
             </div>
-
             <div className="editorial-right">
               <p>{t.editorialTeam}</p>
               <p>{t.creativeDirection}</p>
               <p>{t.travelPhotography}</p>
               <p>{t.storiesDiscoveries}</p>
-
               <small>
                 NEW YORK · ISSUE 01 · 2026
                 <br />© TRAVEL JOURNAL
@@ -463,7 +521,6 @@ function TravelMagazine({ language }) {
         </div>
       ),
     },
-
     {
       key: "pages-03-04",
       front: (
@@ -488,7 +545,6 @@ function TravelMagazine({ language }) {
         />
       ),
     },
-
     {
       key: "pages-05-06",
       front: (
@@ -501,7 +557,6 @@ function TravelMagazine({ language }) {
           pageNumber="05"
         />
       ),
-
       back: (
         <MagazinePage
           photoTopImage={newYork2}
@@ -510,7 +565,6 @@ function TravelMagazine({ language }) {
         />
       ),
     },
-
     {
       key: "pages-07-08",
       front: (
@@ -520,7 +574,6 @@ function TravelMagazine({ language }) {
           pageNumber="07"
         />
       ),
-
       back: (
         <MagazinePage
           isMoMA
@@ -537,7 +590,6 @@ function TravelMagazine({ language }) {
         />
       ),
     },
-
     {
       key: "pages-09-10",
       front: (
@@ -593,15 +645,47 @@ function TravelMagazine({ language }) {
     },
     {
       key: "pages-15-16",
-      front: <MagazinePage language={language} pageNumber="15" />,
-      back: <MagazinePage language={language} pageNumber="16" />,
+      front: (
+        <MagazinePage
+          image={history1}
+          isNaturalHistory
+          language={language}
+          pageNumber="15"
+        />
+      ),
+      back: (
+        <MagazinePage
+          topGalleryImages={[history8, history3]}
+          bottomGalleryImages={[history2, history10]}
+          naturalHistoryRightImage={history9}
+          naturalHistoryLayout
+          pageNumber="16"
+        />
+      ),
+    },
+    {
+      key: "pages-17-18",
+      front: (
+        <MagazinePage
+          topGalleryImages={[history6, history7]}
+          bottomGalleryImages={[history4]}
+          naturalHistoryPage17
+          pageNumber="17"
+        />
+      ),
+      back: (
+        <MagazinePage
+          isAbout
+          aboutImage={newYork1}
+          language={language}
+          pageNumber="18"
+        />
+      ),
     },
   ];
-
   function handleTouchStart(event) {
     touchStartX.current = event.touches[0].clientX;
   }
-
   function handleTouchEnd(event) {
     if (mobileFlipped) return;
     const touchEndX = event.changedTouches[0].clientX;
@@ -615,32 +699,26 @@ function TravelMagazine({ language }) {
       setMobileFlipped(true);
     }
   }
-
   function handleMobileTransitionEnd(event) {
     if (event.target !== event.currentTarget) return;
     if (event.propertyName !== "transform") return;
     if (!mobileFlipped) return;
-
     setMobilePage((page) =>
       mobileDirection === "forward" ? page + 1 : page - 1,
     );
     setMobileFlipped(false);
   }
-
   const targetMobilePage =
     mobileDirection === "forward" ? mobilePage + 1 : mobilePage - 1;
   const nextMobilePage = mobilePages[targetMobilePage];
-
   return (
     <div className="travel-magazine">
       <div className="magazine-book">
         {/* DESKTOP VERSION */}
-
         <div className="desktop-magazine">
           <div className="magazine-spread">
             <div className="magazine-right-page"></div>
           </div>
-
           {desktopSheets.map((sheet, index) => (
             <div
               className="desktop-sheet-wrapper"
@@ -684,7 +762,6 @@ function TravelMagazine({ language }) {
             flipped={mobileFlipped}
             onTransitionEnd={handleMobileTransitionEnd}
           />
-
           <div className="mobile-page-indicator">
             {String(mobilePage + 1).padStart(2, "0")} /{" "}
             {String(mobilePages.length).padStart(2, "0")}

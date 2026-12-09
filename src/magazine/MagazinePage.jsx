@@ -4,6 +4,9 @@ function MagazinePage({
   image,
   isMoMA,
   isGuggenheim,
+  isNaturalHistory,
+  isAbout,
+  aboutImage,
   language,
   momaLogo,
   titleLabel,
@@ -22,11 +25,46 @@ function MagazinePage({
   photoBottomImage,
   topGalleryImages,
   bottomGalleryImages,
+  naturalHistoryLayout,
+  naturalHistoryRightImage,
+  naturalHistoryPage17,
   title,
   subtitle,
   description,
   pageNumber,
 }) {
+  // PAGE 18 — ABOUT THE AUTHOR
+  if (isAbout) {
+    return (
+      <div className="travel-page travel-page-about">
+        <div className="about-layout">
+          <div className="about-text">
+            {/* <span>
+              {language === "UA"
+                ? "АВТОРСЬКИЙ TRAVEL JOURNAL"
+                : "AN INDEPENDENT TRAVEL JOURNAL"}
+            </span> */}
+            <h2>{language === "UA" ? "Про журнал" : "About"}</h2>
+
+            <p>
+              {language === "UA"
+                ? "Цей журнал — моя особиста історія подорожі до Нью-Йорка. Місце, де архітектура, мистецтво, історія та повсякденне життя міста переплітаються в незабутні враження.Створений із любов’ю до подорожей, фотографії та відкриттів"
+                : "This journal is my personal story of a journey to New York. A place where architecture, art, history and everyday city life come together to create unforgettable memories.Created with a love for travel, photography and discovery."}
+            </p>
+            <p>{language === "UA" ? "" : ""}</p>
+          </div>
+
+          <div className="about-photo">
+            <img src={aboutImage} alt="Travel journal author" />
+          </div>
+        </div>
+
+        <div className="about-footer">All photographs by Olesia Kononova</div>
+
+        <span className="travel-page-number">{pageNumber}</span>
+      </div>
+    );
+  }
   // PAGE 08 — MoMA MUSEUM
   if (isMoMA) {
     return (
@@ -97,6 +135,66 @@ function MagazinePage({
               </h3>
 
               <small>c. 1913–1914</small>
+            </div>
+          </div>
+        </div>
+
+        <span className="travel-page-number">{pageNumber}</span>
+      </div>
+    );
+  }
+  // Natural History MOSEUM
+  if (isNaturalHistory) {
+    return (
+      <div className="travel-page travel-page-moma">
+        <div className="moma-hero">
+          <img src={image} alt="American Museum of Natural History, New York" />
+
+          <div className="moma-heading natural-history-heading">
+            <span>
+              {language === "UA"
+                ? "НЬЮ-ЙОРК · МУЗЕЇ СВІТУ"
+                : "NEW YORK · MUSEUMS OF THE WORLD"}
+            </span>
+
+            <p>
+              {language === "UA"
+                ? "Історія життя на Землі"
+                : "The story of life on Earth"}
+            </p>
+
+            <h2>
+              {language === "UA"
+                ? "АМЕРИКАНСЬКИЙ МУЗЕЙ ПРИРОДНИЧОЇ ІСТОРІЇ"
+                : "AMERICAN MUSEUM OF NATURAL HISTORY"}
+            </h2>
+          </div>
+        </div>
+
+        <div className="moma-content">
+          <div className="moma-artwork">
+            <p className="moma-title-label">
+              {language === "UA" ? "СВІТ ПРИРОДИ" : "THE NATURAL WORLD"}
+            </p>
+
+            <div className="moma-artwork-details">
+              <span>
+                {language === "UA"
+                  ? "ВІД ДОІСТОРИЧНИХ ЧАСІВ ДО СЬОГОДЕННЯ"
+                  : "FROM PREHISTORIC TIMES TO THE PRESENT"}
+              </span>
+
+              <h3>
+                {language === "UA"
+                  ? "Історія нашої планети"
+                  : "The History of Our Planet"}
+              </h3>
+
+              <p>
+                {language === "UA"
+                  ? "Відкрийте історію життя на Землі — від доісторичних істот до дивовижного світу природи."
+                  : "Discover the story of life on Earth — from prehistoric creatures to the wonders of the natural world."}
+              </p>
             </div>
           </div>
         </div>
@@ -200,6 +298,82 @@ function MagazinePage({
           src={photoBottomImage}
           alt="New York city"
         />
+        <span className="travel-page-number">{pageNumber}</span>
+      </div>
+    );
+  }
+  // NATURAL HISTORY — PAGE 16 SPECIAL LAYOUT
+  if (naturalHistoryLayout) {
+    return (
+      <div className="travel-page travel-page-natural-history">
+        <div className="natural-history-top">
+          <div className="natural-history-left">
+            <img src={topGalleryImages[0]} alt="Natural history exhibition" />
+            <img src={topGalleryImages[1]} alt="Natural history exhibition" />
+          </div>
+
+          <div className="natural-history-right">
+            <img
+              src={naturalHistoryRightImage}
+              alt="Natural history exhibition"
+            />
+          </div>
+        </div>
+
+        <div className="natural-history-bottom">
+          <img src={bottomGalleryImages[0]} alt="Natural history exhibition" />
+          <img src={bottomGalleryImages[1]} alt="Natural history exhibition" />
+        </div>
+
+        <span className="travel-page-number">{pageNumber}</span>
+      </div>
+    );
+  }
+  // NATURAL HISTORY — PAGE 16 SPECIAL LAYOUT
+  if (naturalHistoryLayout) {
+    return (
+      <div className="travel-page travel-page-natural-history">
+        <div className="natural-history-top">
+          <div className="natural-history-left">
+            <img src={topGalleryImages[0]} alt="Natural history exhibition" />
+            <img src={topGalleryImages[1]} alt="Natural history exhibition" />
+          </div>
+
+          <div className="natural-history-right">
+            <img
+              src={naturalHistoryRightImage}
+              alt="Natural history exhibition"
+            />
+          </div>
+        </div>
+
+        <div className="natural-history-bottom">
+          <img src={bottomGalleryImages[0]} alt="Natural history exhibition" />
+          <img src={bottomGalleryImages[1]} alt="Natural history exhibition" />
+        </div>
+
+        <span className="travel-page-number">{pageNumber}</span>
+      </div>
+    );
+  }
+  // NATURAL HISTORY — PAGE 17
+  if (naturalHistoryPage17) {
+    return (
+      <div className="travel-page travel-page-photo-grid natural-history-page-17">
+        <div className="photo-grid-row">
+          {topGalleryImages.map((photo, index) => (
+            <img
+              key={`top-${index}`}
+              src={photo}
+              alt="Natural history exhibition"
+            />
+          ))}
+        </div>
+
+        <div className="photo-grid-row">
+          <img src={bottomGalleryImages[0]} alt="Natural history exhibition" />
+        </div>
+
         <span className="travel-page-number">{pageNumber}</span>
       </div>
     );

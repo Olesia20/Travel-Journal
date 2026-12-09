@@ -1,8 +1,14 @@
 import { useState } from "react";
 import "./Header.css";
 
-function Header({ language, setLanguage, theme, toggleTheme }) {
+function Header({ language, setLanguage, theme, toggleTheme, onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const handleNavigation = (target) => {
+    onNavigate(target);
+    setMenuOpen(false);
+  };
+
   return (
     <header className="header">
       <button
@@ -13,18 +19,61 @@ function Header({ language, setLanguage, theme, toggleTheme }) {
       >
         ☰
       </button>
+
       <div className="header-logo">TRAVEL JOURNAL</div>
+
       <nav className={`header-nav ${menuOpen ? "is-open" : ""}`}>
-        <a href="#destination" onClick={() => setMenuOpen(false)}>
-          DESTINATIO
-        </a>
-        <a href="#journal" onClick={() => setMenuOpen(false)}>
-          JOURNAL
-        </a>
-        <a href="#about" onClick={() => setManuOpen(false)}>
+        <a
+          href="#"
+          onClick={(event) => {
+            event.preventDefault();
+            handleNavigation("about");
+          }}
+        >
           ABOUT
         </a>
+
+        <a
+          href="#"
+          onClick={(event) => {
+            event.preventDefault();
+            handleNavigation("moma");
+          }}
+        >
+          MoMA
+        </a>
+
+        <a
+          href="#"
+          onClick={(event) => {
+            event.preventDefault();
+            handleNavigation("guggenheim");
+          }}
+        >
+          GUGGENHEIM
+        </a>
+
+        <a
+          href="#"
+          onClick={(event) => {
+            event.preventDefault();
+            handleNavigation("history");
+          }}
+        >
+          NATURAL HISTORY
+        </a>
+
+        <a
+          href="#"
+          onClick={(event) => {
+            event.preventDefault();
+            handleNavigation("destinations");
+          }}
+        >
+          DESTINATIONS
+        </a>
       </nav>
+
       <div className="header-settings">
         <div className="language-switch">
           <button
@@ -33,6 +82,7 @@ function Header({ language, setLanguage, theme, toggleTheme }) {
           >
             EN
           </button>
+
           <button
             className={language === "UA" ? "active" : ""}
             onClick={() => setLanguage("UA")}
@@ -40,6 +90,7 @@ function Header({ language, setLanguage, theme, toggleTheme }) {
             UA
           </button>
         </div>
+
         <button
           className="theme-button"
           onClick={toggleTheme}
