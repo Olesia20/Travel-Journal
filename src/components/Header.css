@@ -13,6 +13,11 @@
   font-style: normal;
   font-size: 22px;
   letter-spacing: 2px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
 }
 .header-nav {
   display: flex;
@@ -22,7 +27,7 @@
   font-family: "Noto Sans Mono", monospace;
   font-optical-sizing: auto;
   font-weight: 300;
-  font-size: 11px;
+  font-size: 14px;
   text-decoration: none;
   color: inherit;
   letter-spacing: 1px;

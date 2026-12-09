@@ -19,9 +19,13 @@ function Header({ language, setLanguage, theme, toggleTheme, onNavigate }) {
       >
         ☰
       </button>
-
-      <div className="header-logo">TRAVEL JOURNAL</div>
-
+      <button
+        className="header-logo"
+        onClick={() => handleNavigation("home")}
+        aria-label="Return to magazine cover"
+      >
+        TRAVEL JOURNAL
+      </button>
       <nav className={`header-nav ${menuOpen ? "is-open" : ""}`}>
         <a
           href="#"

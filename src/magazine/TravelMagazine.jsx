@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import "./TravelMagazine.css";
 import PageSheet from "./PageSheet";
 import MagazineCover from "./MagazineCover";
+import TravelMap from "./TravelMap";
 import MagazinePage from "./MagazinePage";
 import newYork11 from "../assets/images/new-york/11.jpg";
 import newYork9 from "../assets/images/new-york/9.jpg";
@@ -188,7 +189,6 @@ function TravelMagazine({ language, navigationTarget }) {
       },
     },
   ];
-
   const momaGallery11 = [
     {
       image: moma8,
@@ -318,12 +318,14 @@ function TravelMagazine({ language, navigationTarget }) {
   const [mobilePage, setMobilePage] = useState(0);
   const [mobileFlipped, setMobileFlipped] = useState(false);
   const [mobileDirection, setMobileDirection] = useState("forward");
+  const [showSwipeHint, setShowSwipeHint] = useState(true);
   const touchStartX = useRef(0);
   // MENU NAVIGATION
   useEffect(() => {
     if (!navigationTarget) return;
     const navigation = {
-      destinations: { desktop: 1, mobile: 2 },
+      home: { desktop: 0, mobile: 0 },
+      destinations: { desktop: 9, mobile: 18 },
       moma: { desktop: 4, mobile: 7 },
       guggenheim: { desktop: 6, mobile: 11 },
       history: { desktop: 7, mobile: 14 },
@@ -350,12 +352,15 @@ function TravelMagazine({ language, navigationTarget }) {
   function handleDesktopTransitionEnd(event) {
     if (event.target !== event.currentTarget) return;
     if (event.propertyName !== "transform") return;
-
     setDesktopZStep(desktopStep);
   }
   // MOBILE PAGES
   const mobilePages = [
-    <MagazineCover key="cover" />,
+    <div className="mobile-cover-wrapper" key="cover">
+      <MagazineCover />
+
+      {showSwipeHint && <div className="swipe-hint">SWIPE TO EXPLORE</div>}
+    </div>,
     <div className="inside-cover" key="inside-cover">
       <div className="editorial-overlay"></div>
       <div className="editorial-content">
@@ -493,6 +498,42 @@ function TravelMagazine({ language, navigationTarget }) {
       language={language}
       pageNumber="18"
     />,
+    <div className="map-journal-page">
+      <div className="map-journal-heading">
+        <span>NEW YORK · USA</span>
+        <h2>MANHATTAN</h2>
+        <p>
+          {language === "UA"
+            ? "Місця, історії та спогади моєї подорожі."
+            : "Places, stories and memories of my journey."}
+        </p>
+      </div>
+      <div
+        className="map-journal-container"
+        onTouchStart={(event) => event.stopPropagation()}
+        onTouchEnd={(event) => event.stopPropagation()}
+        onClick={(event) => event.stopPropagation()}
+      >
+        <TravelMap />
+      </div>
+      <span className="map-page-number">19</span>
+    </div>,
+    <div className="closing-journal-page" key="page-20">
+      <div>
+        <span>TRAVEL JOURNAL · NEW YORK</span>
+        <h2>
+          {language === "UA"
+            ? "Дякую, що подорожували зі мною!"
+            : "Thank you for travelling with me!"}
+        </h2>
+        <p>
+          {language === "UA"
+            ? "До нових історій, міст і відкриттів."
+            : "Until the next stories, cities and discoveries."}
+        </p>
+        <small>© OLESIA KONONOVA · 2026</small>
+      </div>
+    </div>,
   ];
   // DESKTOP MAGAZINE SHEETS
   const desktopSheets = [
@@ -663,6 +704,7 @@ function TravelMagazine({ language, navigationTarget }) {
         />
       ),
     },
+
     {
       key: "pages-17-18",
       front: (
@@ -680,6 +722,53 @@ function TravelMagazine({ language, navigationTarget }) {
           language={language}
           pageNumber="18"
         />
+      ),
+    },
+    {
+      key: "pages-19-20",
+      front: (
+        <div className="map-journal-page">
+          <div className="map-journal-heading">
+            <span>NEW YORK · USA</span>
+            <h2>MANHATTAN</h2>
+            <p>
+              {language === "UA"
+                ? "Місця, історії та спогади моєї подорожі."
+                : "Places, stories and memories of my journey."}
+            </p>
+          </div>
+
+          <div
+            className="map-journal-container"
+            onTouchStart={(event) => event.stopPropagation()}
+            onTouchEnd={(event) => event.stopPropagation()}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <TravelMap />
+          </div>
+          <span className="map-page-number">19</span>
+        </div>
+      ),
+      back: (
+        <div
+          className="closing-journal-page"
+          style={{ backgroundImage: `url(${newYork4})` }}
+        >
+          <div className="closing-journal-content">
+            <span>TRAVEL JOURNAL · NEW YORK · ISSUE 01 / 2026 </span>
+            <h2>
+              {language === "UA"
+                ? "Дякую, що подорожували зі мною!"
+                : "Thank you for travelling with me!"}
+            </h2>
+            <p>
+              {language === "UA"
+                ? "До нових історій, міст і відкриттів."
+                : "Until the next stories, cities and discoveries."}
+            </p>
+            <small>© OLESIA KONONOVA · 2026</small>
+          </div>
+        </div>
       ),
     },
   ];
@@ -706,6 +795,9 @@ function TravelMagazine({ language, navigationTarget }) {
     setMobilePage((page) =>
       mobileDirection === "forward" ? page + 1 : page - 1,
     );
+    if (mobilePage === 0 && mobileDirection === "forward") {
+      setShowSwipeHint(false);
+    }
     setMobileFlipped(false);
   }
   const targetMobilePage =
@@ -716,7 +808,11 @@ function TravelMagazine({ language, navigationTarget }) {
       <div className="magazine-book">
         {/* DESKTOP VERSION */}
         <div className="desktop-magazine">
-          <div className="magazine-spread">
+          <div
+            className={`magazine-spread ${
+              desktopStep === desktopSheets.length ? "magazine-finished" : ""
+            }`}
+          >
             <div className="magazine-right-page"></div>
           </div>
           {desktopSheets.map((sheet, index) => (
