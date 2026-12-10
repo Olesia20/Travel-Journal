@@ -357,7 +357,7 @@ function TravelMagazine({ language, navigationTarget }) {
   // MOBILE PAGES
   const mobilePages = [
     <div className="mobile-cover-wrapper" key="cover">
-      <MagazineCover />
+      <MagazineCover language={language} />
 
       {showSwipeHint && <div className="swipe-hint">SWIPE TO EXPLORE</div>}
     </div>,
@@ -544,7 +544,7 @@ function TravelMagazine({ language, navigationTarget }) {
   const desktopSheets = [
     {
       key: "cover",
-      front: <MagazineCover />,
+      front: <MagazineCover language={language} />,
       back: (
         <div className="inside-cover">
           <div className="editorial-overlay"></div>
