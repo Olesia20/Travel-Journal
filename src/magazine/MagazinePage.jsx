@@ -1,5 +1,4 @@
 import "./MagazinePage.css";
-
 function MagazinePage({
   image,
   isMoMA,
@@ -39,13 +38,7 @@ function MagazinePage({
       <div className="travel-page travel-page-about">
         <div className="about-layout">
           <div className="about-text">
-            {/* <span>
-              {language === "UA"
-                ? "АВТОРСЬКИЙ TRAVEL JOURNAL"
-                : "AN INDEPENDENT TRAVEL JOURNAL"}
-            </span> */}
             <h2>{language === "UA" ? "Про журнал" : "About"}</h2>
-
             <p>
               {language === "UA"
                 ? "Цей журнал — моя особиста історія подорожі до Нью-Йорка. Місце, де архітектура, мистецтво, історія та повсякденне життя міста переплітаються в незабутні враження.Створений із любов’ю до подорожей, фотографії та відкриттів"
@@ -95,7 +88,6 @@ function MagazinePage({
       <div className="travel-page travel-page-moma">
         <div className="moma-hero">
           <img src={image} alt="Solomon R. Guggenheim Museum, New York" />
-
           <div className="moma-heading guggenheim-heading">
             <span>
               {language === "UA"
@@ -127,11 +119,10 @@ function MagazinePage({
               </span>
 
               <h3>{language === "UA" ? "Муза" : "Muse"}</h3>
-              <small>c. - 1912</small>
+              <small>1912</small>
             </div>
           </div>
         </div>
-
         <span className="travel-page-number">{pageNumber}</span>
       </div>
     );
@@ -142,20 +133,17 @@ function MagazinePage({
       <div className="travel-page travel-page-moma">
         <div className="moma-hero">
           <img src={image} alt="American Museum of Natural History, New York" />
-
           <div className="moma-heading natural-history-heading">
             <span>
               {language === "UA"
                 ? "НЬЮ-ЙОРК · МУЗЕЇ СВІТУ"
                 : "NEW YORK · MUSEUMS OF THE WORLD"}
             </span>
-
             <p>
               {language === "UA"
                 ? "Історія життя на Землі"
                 : "The story of life on Earth"}
             </p>
-
             <h2>
               {language === "UA"
                 ? "АМЕРИКАНСЬКИЙ МУЗЕЙ ПРИРОДНИЧОЇ ІСТОРІЇ"
@@ -163,26 +151,22 @@ function MagazinePage({
             </h2>
           </div>
         </div>
-
         <div className="moma-content">
           <div className="moma-artwork">
             <p className="moma-title-label">
               {language === "UA" ? "СВІТ ПРИРОДИ" : "THE NATURAL WORLD"}
             </p>
-
             <div className="moma-artwork-details">
               <span>
                 {language === "UA"
                   ? "ВІД ДОІСТОРИЧНИХ ЧАСІВ ДО СЬОГОДЕННЯ"
                   : "FROM PREHISTORIC TIMES TO THE PRESENT"}
               </span>
-
               <h3>
                 {language === "UA"
                   ? "Історія нашої планети"
                   : "The History of Our Planet"}
               </h3>
-
               <p>
                 {language === "UA"
                   ? "Відкрийте історію життя на Землі — від доісторичних істот до дивовижного світу природи."
@@ -191,7 +175,6 @@ function MagazinePage({
             </div>
           </div>
         </div>
-
         <span className="travel-page-number">{pageNumber}</span>
       </div>
     );
@@ -219,7 +202,6 @@ function MagazinePage({
             </div>
           ))}
         </div>
-
         <span className="travel-page-number">{pageNumber}</span>
       </div>
     );
@@ -233,7 +215,6 @@ function MagazinePage({
             ? "ТРИ ПОГЛЯДИ НА СУЧАСНЕ МИСТЕЦТВО"
             : "THREE VISIONS OF MODERN ART"}
         </h2>
-
         <div className="moma-gallery-top">
           {artworkGallery.slice(0, 2).map((artwork, index) => (
             <div className="moma-gallery-item" key={index}>
@@ -253,7 +234,6 @@ function MagazinePage({
             </div>
           ))}
         </div>
-
         <div className="moma-gallery-bottom">
           <div className="moma-gallery-item">
             <img
@@ -271,12 +251,10 @@ function MagazinePage({
             </p>
           </div>
         </div>
-
         <span className="travel-page-number">{pageNumber}</span>
       </div>
     );
   }
-
   // PAGE 06 — TWO PHOTOS
   if (photoTopImage && photoBottomImage) {
     return (
@@ -312,12 +290,10 @@ function MagazinePage({
             />
           </div>
         </div>
-
         <div className="natural-history-bottom">
           <img src={bottomGalleryImages[0]} alt="Natural history exhibition" />
           <img src={bottomGalleryImages[1]} alt="Natural history exhibition" />
         </div>
-
         <span className="travel-page-number">{pageNumber}</span>
       </div>
     );
@@ -339,12 +315,10 @@ function MagazinePage({
             />
           </div>
         </div>
-
         <div className="natural-history-bottom">
           <img src={bottomGalleryImages[0]} alt="Natural history exhibition" />
           <img src={bottomGalleryImages[1]} alt="Natural history exhibition" />
         </div>
-
         <span className="travel-page-number">{pageNumber}</span>
       </div>
     );
@@ -362,7 +336,6 @@ function MagazinePage({
             />
           ))}
         </div>
-
         <div className="photo-grid-row">
           <img src={bottomGalleryImages[0]} alt="Natural history exhibition" />
         </div>
@@ -384,7 +357,6 @@ function MagazinePage({
             />
           ))}
         </div>
-
         <div className="photo-grid-row">
           {bottomGalleryImages.map((photo, index) => (
             <img
@@ -398,7 +370,6 @@ function MagazinePage({
       </div>
     );
   }
-
   if (memorialTopImage && bottomImage) {
     return (
       <div className="travel-page travel-page-memorial">
@@ -424,7 +395,6 @@ function MagazinePage({
       </div>
     );
   }
-
   if (leftImage && rightImage && bottomImage) {
     return (
       <div className="travel-page travel-page-empire">
@@ -432,7 +402,6 @@ function MagazinePage({
           <img src={leftImage} alt="New York architecture" />
           <img src={rightImage} alt="Empire State Building" />
         </div>
-
         <div className="empire-text">
           {subtitle && <span>{subtitle}</span>}
           <h2>{title}</h2>
@@ -447,7 +416,6 @@ function MagazinePage({
       </div>
     );
   }
-
   if (topImage && bottomImage) {
     return (
       <div className="travel-page travel-page-editorial">
@@ -470,7 +438,6 @@ function MagazinePage({
       </div>
     );
   }
-
   return (
     <div className="travel-page">
       {image && <img className="travel-page-image" src={image} alt={title} />}

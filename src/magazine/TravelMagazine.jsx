@@ -226,11 +226,11 @@ function TravelMagazine({ language, navigationTarget }) {
       image: gug1,
       title: {
         EN: "Portrait of a Young Man",
-        UA: "Портрет молодого чоловіка",
+        UA: "Портрет молодого чоловіка 1913-1914",
       },
       caption: {
         EN: "André Derain — Portrait of a Young Man",
-        UA: "Андре Дерен — Портрет молодого чоловіка",
+        UA: "Андре Дерен — Портрет молодого чоловіка - c. 1913-1914",
       },
     },
     {
@@ -518,9 +518,14 @@ function TravelMagazine({ language, navigationTarget }) {
       </div>
       <span className="map-page-number">19</span>
     </div>,
-    <div className="closing-journal-page" key="page-20">
-      <div>
-        <span>TRAVEL JOURNAL · NEW YORK</span>
+
+    <div
+      className="closing-journal-page"
+      key="page-20"
+      style={{ backgroundImage: `url(${newYork4})` }}
+    >
+      <div className="closing-journal-content">
+        <span>TRAVEL JOURNAL · NEW YORK · ISSUE 01 / 2026</span>
         <h2>
           {language === "UA"
             ? "Дякую, що подорожували зі мною!"
