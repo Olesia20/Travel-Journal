@@ -1,14 +1,13 @@
 import { useState } from "react";
+import { Sun, Moon } from "lucide-react";
 import "./Header.css";
 
 function Header({ language, setLanguage, theme, toggleTheme, onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
-
   const handleNavigation = (target) => {
     onNavigate(target);
     setMenuOpen(false);
   };
-
   return (
     <header className="header">
       <button
@@ -36,7 +35,6 @@ function Header({ language, setLanguage, theme, toggleTheme, onNavigate }) {
         >
           ABOUT
         </a>
-
         <a
           href="#"
           onClick={(event) => {
@@ -46,7 +44,6 @@ function Header({ language, setLanguage, theme, toggleTheme, onNavigate }) {
         >
           MoMA
         </a>
-
         <a
           href="#"
           onClick={(event) => {
@@ -56,7 +53,6 @@ function Header({ language, setLanguage, theme, toggleTheme, onNavigate }) {
         >
           GUGGENHEIM
         </a>
-
         <a
           href="#"
           onClick={(event) => {
@@ -66,7 +62,6 @@ function Header({ language, setLanguage, theme, toggleTheme, onNavigate }) {
         >
           NATURAL HISTORY
         </a>
-
         <a
           href="#"
           onClick={(event) => {
@@ -77,7 +72,6 @@ function Header({ language, setLanguage, theme, toggleTheme, onNavigate }) {
           DESTINATIONS
         </a>
       </nav>
-
       <div className="header-settings">
         <div className="language-switch">
           <button
@@ -86,7 +80,6 @@ function Header({ language, setLanguage, theme, toggleTheme, onNavigate }) {
           >
             EN
           </button>
-
           <button
             className={language === "UA" ? "active" : ""}
             onClick={() => setLanguage("UA")}
@@ -94,13 +87,13 @@ function Header({ language, setLanguage, theme, toggleTheme, onNavigate }) {
             UA
           </button>
         </div>
-
         <button
           className="theme-button"
           onClick={toggleTheme}
           aria-label="Toggle color theme"
+          title={theme === "light" ? "Dark theme" : "Light theme"}
         >
-          {theme === "ligth" ? "☾" : "*"}
+          {theme === "ligth" ? <Moon size={20} /> : <Sun size={20} />}
         </button>
       </div>
     </header>

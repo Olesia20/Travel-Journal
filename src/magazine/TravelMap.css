@@ -28,7 +28,6 @@
   border-radius: 50%;
   box-shadow: 0 0 0 1px #242424;
 }
-
 /* MINIMAL POPUP */
 .leaflet-popup-content-wrapper {
   background: #fbfbfa;
@@ -36,7 +35,6 @@
   border-radius: 2px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
 }
-
 .leaflet-popup-content {
   margin: 14px 16px;
   font-family: "Noto Sans", sans-serif;

@@ -615,7 +615,6 @@
   font-weight: 400;
   margin: 0 0 24px;
 }
-
 .about-text p {
   font-size: 13px;
   line-height: 1.8;
@@ -631,7 +630,6 @@
   height: 75%;
   object-fit: cover;
 }
-
 .about-footer {
   position: absolute;
   bottom: 40px;
@@ -639,7 +637,6 @@
   font-size: 12px;
   letter-spacing: 1px;
 }
-
 .travel-page-about .travel-page-number {
   position: absolute;
   bottom: 11px;
@@ -811,7 +808,6 @@
     justify-content: flex-start;
     box-sizing: border-box;
   }
-
   .travel-page-about .about-layout {
     display: flex;
     flex-direction: column;
@@ -822,28 +818,23 @@
     height: auto;
     margin: 0;
   }
-
   .travel-page-about .about-text {
     flex-shrink: 0;
   }
-
   .travel-page-about .about-text span {
     font-size: 8px;
     letter-spacing: 1px;
     margin-bottom: 8px;
   }
-
   .travel-page-about .about-text h2 {
     font-size: 23px;
     margin: 0 0 10px;
   }
-
   .travel-page-about .about-text p {
     font-size: 9px;
     line-height: 1.5;
     margin: 0 0 8px;
   }
-
   .travel-page-about .about-photo {
     width: 100%;
     height: 50%;
@@ -851,14 +842,12 @@
     flex-shrink: 0;
     overflow: hidden;
   }
-
   .travel-page-about .about-photo img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-
   .travel-page-about .about-footer {
     bottom: 35px;
     left: 18px;
@@ -911,5 +900,96 @@
   .moma-gallery-bottom:has(img:hover) {
     position: relative;
     z-index: 25;
+  }
+}
+/* SMALL MOBILE SCREENS */
+@media (max-width: 390px) {
+  /* PAGE 03 — CITY STORIES */
+  .travel-page-editorial .editorial-text {
+    padding: 8px 16px;
+  }
+  .editorial-text h2 {
+    font-size: 17px;
+  }
+  .editorial-text p {
+    font-size: 8px;
+    line-height: 1.35;
+  }
+  /* PAGE 04 — EMPIRE STATE */
+  .travel-page-empire .empire-text h2 {
+    font-size: 14px;
+  }
+  .travel-page-empire .empire-text p {
+    font-size: 9px;
+    line-height: 1.3;
+  }
+  /* PAGE 05 — MEMORIAL */
+  .memorial-text h2 {
+    font-size: 16px;
+  }
+  .memorial-text p {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+  /* PAGE 08 — MoMA */
+  .moma-heading span {
+    font-size: 14px;
+  }
+  .moma-heading h2 {
+    font-size: 40px;
+  }
+  .moma-heading p {
+    font-size: 11px;
+  }
+  .moma-artwork-details h3 {
+    font-size: 15px;
+  }
+  .moma-artwork-details > p {
+    font-size: 9px;
+    line-height: 1.25;
+  }
+  /* PAGE 12 — GUGGENHEIM */
+  .guggenheim-heading h2 {
+    font-size: 25px;
+    margin-bottom: 0;
+  }
+  .guggenheim-heading p {
+    margin-top: 165px;
+    font-size: 12px;
+    max-width: 230px;
+  }
+  /* PAGE 15 — NATURAL HISTORY */
+  .natural-history-heading h2 {
+    font-size: 21px;
+    margin-top: 200px;
+  }
+  .natural-history-heading p {
+    font-size: 11px;
+  }
+  /* PAGE 17 — BOTTOM PHOTO */
+  .natural-history-page-17 {
+    padding: 5px 18px 18px;
+    gap: 8px;
+  }
+  .natural-history-page-17 .photo-grid-row {
+    height: 44%;
+  }
+  .natural-history-page-17 .photo-grid-row:last-of-type {
+    height: 44%;
+    margin-top: 10px;
+    transform: translateY(-8px);
+  }
+  .natural-history-page-17 .photo-grid-row img {
+    height: 97%;
+    object-fit: contain;
+  }
+  .closing-journal-content span {
+    font-size: 14px;
+  }
+  .closing-journal-page p {
+    font-size: 10px;
+  }
+  .guggenheim-gallery-item p {
+    font-size: 9px;
   }
 }

@@ -282,32 +282,6 @@ function MagazinePage({
             <img src={topGalleryImages[0]} alt="Natural history exhibition" />
             <img src={topGalleryImages[1]} alt="Natural history exhibition" />
           </div>
-
-          <div className="natural-history-right">
-            <img
-              src={naturalHistoryRightImage}
-              alt="Natural history exhibition"
-            />
-          </div>
-        </div>
-        <div className="natural-history-bottom">
-          <img src={bottomGalleryImages[0]} alt="Natural history exhibition" />
-          <img src={bottomGalleryImages[1]} alt="Natural history exhibition" />
-        </div>
-        <span className="travel-page-number">{pageNumber}</span>
-      </div>
-    );
-  }
-  // NATURAL HISTORY — PAGE 16 SPECIAL LAYOUT
-  if (naturalHistoryLayout) {
-    return (
-      <div className="travel-page travel-page-natural-history">
-        <div className="natural-history-top">
-          <div className="natural-history-left">
-            <img src={topGalleryImages[0]} alt="Natural history exhibition" />
-            <img src={topGalleryImages[1]} alt="Natural history exhibition" />
-          </div>
-
           <div className="natural-history-right">
             <img
               src={naturalHistoryRightImage}
@@ -339,7 +313,6 @@ function MagazinePage({
         <div className="photo-grid-row">
           <img src={bottomGalleryImages[0]} alt="Natural history exhibition" />
         </div>
-
         <span className="travel-page-number">{pageNumber}</span>
       </div>
     );

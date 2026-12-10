@@ -14,9 +14,6 @@ import brooklynPhoto from "../assets/images/new-york/13.jpg";
 import momaPhoto from "../assets/images/MoMa/moma9.jpg";
 import guggenheimPhoto from "../assets/images/solomon-moseum/gug3.jpg";
 import historyPhoto from "../assets/images/museum-history/history4.jpg";
-// import momaPhoto from "../assets/images/moma/moma9.jpg";
-// import guggenheimPhoto from "../assets/images/solomon-moseum/gug3.jpg";
-// import historyPhoto from "../assets/images/natural-history/history4.jpg";
 
 const places = [
   {
@@ -61,14 +58,12 @@ const places = [
     website: "https://www.amnh.org/",
   },
 ];
-
 const minimalMarker = L.divIcon({
   className: "minimal-map-marker",
   html: '<div class="marker-dot"></div>',
   iconSize: [18, 18],
   iconAnchor: [9, 9],
 });
-
 function TravelMap() {
   return (
     <div className="travel-map">
@@ -84,7 +79,6 @@ function TravelMap() {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-
         {places.map((place) => (
           <Marker
             key={place.name}

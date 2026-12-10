@@ -111,7 +111,6 @@
   background: rgba(255, 255, 255, 0.029);
   z-index: 1;
 }
-
 .editorial-top {
   background: rgba(0, 0, 0, 0.359);
   position: absolute;
@@ -131,7 +130,6 @@
   flex-direction: column;
   align-items: flex-start;
 }
-
 .editorial-left span {
   font-family: "Noto Sans Mono", monospace;
   font-size: 14px;
@@ -152,22 +150,18 @@
   font-size: 12px;
   gap: 4px;
 }
-
 .editorial-right p {
   margin: 0;
 }
-
 .editorial-right p:first-child {
   font-weight: bold;
   letter-spacing: 1px;
   margin-bottom: 5px;
 }
-
 .editorial-right small {
   font-size: 8px;
   margin-top: 8px;
 }
-
 /* MAP JOURNAL PAGE */
 .map-journal-page {
   position: relative;
@@ -180,19 +174,16 @@
   flex-direction: column;
   overflow: hidden;
 }
-
 .map-journal-heading {
   text-align: center;
   flex-shrink: 0;
   padding-bottom: 15px;
 }
-
 .map-journal-heading span {
   font-family: "Noto Sans Mono", monospace;
   font-size: 9px;
   letter-spacing: 2px;
 }
-
 .map-journal-heading h2 {
   font-family: "Play", sans-serif;
   font-weight: 400;
@@ -200,7 +191,6 @@
   letter-spacing: 5px;
   margin: 8px 0;
 }
-
 .map-journal-heading p {
   font-family: "Noto Sans Mono", monospace;
   font-size: 10px;
@@ -228,7 +218,6 @@
   font-family: "Noto Sans Mono", monospace;
   font-size: 9px;
 }
-
 /* MAP ZOOM CONTROLS */
 .leaflet-top {
   top: auto;

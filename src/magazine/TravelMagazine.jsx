@@ -27,7 +27,6 @@ import moma5 from "../assets/images/MoMa/moma5.jpg";
 import moma6 from "../assets/images/MoMa/moma6.jpg";
 import moma7 from "../assets/images/MoMa/moma7.jpg";
 import moma8 from "../assets/images/MoMa/moma8.jpg";
-import moma9 from "../assets/images/MoMa/moma9.jpg";
 import moma11 from "../assets/images/MoMa/moma11.jpg";
 import moma12 from "../assets/images/MoMa/moma12.jpg";
 import gug1 from "../assets/images/solomon-moseum/gug1.jpg";
@@ -80,7 +79,6 @@ function TravelMagazine({ language, navigationTarget }) {
       momaDescription:
         "Founded in 1929, MoMA brings together modern and contemporary art, design, architecture, photography and film.",
       momaTitleLabel: "A WORLD OF MODERN ART",
-
       batherLabel: "ARTWORK SPOTLIGHT",
       batherTitle: "Pablo Picasso — Bather",
       batherDetails: "1908–1909 · Oil on canvas · 129.8 × 96.8 cm",
@@ -91,7 +89,6 @@ function TravelMagazine({ language, navigationTarget }) {
       naturalHistoryDescription:
         "Discover the story of life on Earth — from prehistoric creatures to the wonders of the natural world.",
     },
-
     UA: {
       independentEdition: "НЕЗАЛЕЖНЕ ТРЕВЕЛ-ВИДАННЯ",
       editorialTeam: "РЕДАКЦІЙНА КОМАНДА",
@@ -122,7 +119,6 @@ function TravelMagazine({ language, navigationTarget }) {
       momaDescription:
         "Заснований у 1929 році, MoMA об'єднує колекції сучасного мистецтва, дизайну, архітектури, фотографії та кіно.",
       momaTitleLabel: "СВІТ СУЧАСНОГО МИСТЕЦТВА",
-
       batherLabel: "ІСТОРІЯ ОДНОГО ТВОРУ",
       batherTitle: "Пабло Пікассо — Bather",
       batherDetails: "1908–1909 · Полотно, олія · 129,8 × 96,8 см",
@@ -134,7 +130,6 @@ function TravelMagazine({ language, navigationTarget }) {
     naturalHistoryDescription:
       "Відкрийте історію життя на Землі — від доісторичних істот до дивовижного світу природи.",
   };
-
   const t = translations[language];
   const momaGallery09 = [
     {
@@ -162,7 +157,6 @@ function TravelMagazine({ language, navigationTarget }) {
       },
     },
   ];
-
   const momaGallery10 = [
     {
       image: moma6,
@@ -339,7 +333,6 @@ function TravelMagazine({ language, navigationTarget }) {
     setMobileFlipped(false);
     setMobileDirection("forward");
   }, [navigationTarget]);
-
   // DESKTOP NAVIGATION
   function handleDesktopSheetClick(index) {
     if (index === desktopStep && desktopStep < desktopSheets.length) {
@@ -358,7 +351,6 @@ function TravelMagazine({ language, navigationTarget }) {
   const mobilePages = [
     <div className="mobile-cover-wrapper" key="cover">
       <MagazineCover language={language} />
-
       {showSwipeHint && <div className="swipe-hint">SWIPE TO EXPLORE</div>}
     </div>,
     <div className="inside-cover" key="inside-cover">
@@ -404,7 +396,6 @@ function TravelMagazine({ language, navigationTarget }) {
       description={t.remembranceDescription}
       pageNumber="05"
     />,
-
     <MagazinePage
       key="page-06"
       photoTopImage={newYork2}
@@ -417,7 +408,6 @@ function TravelMagazine({ language, navigationTarget }) {
       bottomGalleryImages={[newYork15, newYork20]}
       pageNumber="07"
     />,
-
     <MagazinePage
       key="page-08"
       isMoMA
@@ -518,7 +508,6 @@ function TravelMagazine({ language, navigationTarget }) {
       </div>
       <span className="map-page-number">19</span>
     </div>,
-
     <div
       className="closing-journal-page"
       key="page-20"
@@ -709,7 +698,6 @@ function TravelMagazine({ language, navigationTarget }) {
         />
       ),
     },
-
     {
       key: "pages-17-18",
       front: (
@@ -742,7 +730,6 @@ function TravelMagazine({ language, navigationTarget }) {
                 : "Places, stories and memories of my journey."}
             </p>
           </div>
-
           <div
             className="map-journal-container"
             onTouchStart={(event) => event.stopPropagation()}

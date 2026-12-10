@@ -8,13 +8,11 @@ function App() {
     localStorage.getItem("travel-theme") || "ligth",
   );
   const [navigationTarget, setNavigationTarget] = useState(null);
-
   const toggleTheme = () => {
     const newTheme = theme === "ligth" ? "dark" : "ligth";
     setTheme(newTheme);
     localStorage.setItem("travel-theme", newTheme);
   };
-
   return (
     <div className="travel-journal" data-theme={theme}>
       <Header
@@ -28,7 +26,6 @@ function App() {
       <footer className="site-footer">
         <div className="footer-main">
           <span className="footer-title">TRAVEL JOURNAL · 2026</span>
-
           <a
             href="https://github.com/Olesia20/Travel-Journal"
             target="_blank"

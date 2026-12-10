@@ -67,11 +67,23 @@
   color: #222;
 }
 .theme-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
   color: inherit;
-  background: none;
-  border: none;
+  background: transparent;
+  border: 1px solid var(--header-border) !important;
+  border-radius: 50%;
   cursor: pointer;
-  font-size: 18px;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+.theme-button:hover {
+  transform: rotate(12deg);
 }
 .language-switch {
   position: relative;
@@ -112,7 +124,6 @@
     letter-spacing: 1px;
     white-space: nowrap;
   }
-
   .header-nav {
     display: none;
     position: absolute;
